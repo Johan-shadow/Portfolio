@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { en } from '@/lib/i18n/en';
 
 const STORAGE_KEY = 'weblab-theme';
 
@@ -36,8 +37,8 @@ export default function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label={theme === 'dark' ? 'تغییر به تم روشن' : 'تغییر به تم تیره'}
-      title={theme === 'dark' ? 'تم روشن' : 'تم تیره'}
+      aria-label={theme === 'dark' ? en.a11y.themeToLight : en.a11y.themeToDark}
+      title={theme === 'dark' ? en.a11y.themeToLight : en.a11y.themeToDark}
       className="group flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-white/10 bg-white/5 text-gray-300 backdrop-blur-xl transition-all duration-300 hover:scale-105 hover:border-white/25 hover:text-white active:scale-95"
     >
       <span className="block transition-transform duration-500 group-hover:rotate-12">

@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { assetUrl } from '@/lib/assetUrl';
+import { en } from '@/lib/i18n/en';
 
 type Props = {
   /** Absolute (already-encoded) URL of the image to inspect. */
@@ -148,22 +148,22 @@ export default function ImageViewer({ src, alt }: Props) {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-white/[0.03] px-4 py-3">
         <span className="flex items-center gap-2 text-xs text-gray-400 md:text-sm">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-4 w-4 text-[#a78bfa]"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /><path d="M11 8v6" /><path d="M8 11h6" /></svg>
-          نمایشگر تصویر
-          <span className="english-font rounded-md bg-white/5 px-1.5 py-0.5 text-[10px] text-gray-400">{Math.round(zoom * 100)}٪</span>
+          {en.viewer.title}
+          <span className="rounded-md bg-white/5 px-1.5 py-0.5 text-[10px] text-gray-400">{Math.round(zoom * 100)}%</span>
         </span>
 
         <div className="flex items-center gap-1.5">
-          <button type="button" onClick={() => zoomBy(-ZOOM_STEP)} disabled={zoom <= MIN_ZOOM} aria-label="کوچک‌نمایی" title="کوچک‌نمایی" className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/10 text-gray-300 transition-all duration-300 hover:border-white/25 hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-40">
+          <button type="button" onClick={() => zoomBy(-ZOOM_STEP)} disabled={zoom <= MIN_ZOOM} aria-label={en.viewer.zoomOut} title={en.viewer.zoomOut} className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/10 text-gray-300 transition-all duration-300 hover:border-white/25 hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-40">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /><path d="M8 11h6" /></svg>
           </button>
-          <button type="button" onClick={fitToScreen} aria-label="اندازه اصلی" title="اندازه اصلی (کلید 0)" className="flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-white/10 px-2.5 text-xs text-gray-300 transition-all duration-300 hover:border-white/25 hover:text-white active:scale-95">
+          <button type="button" onClick={fitToScreen} aria-label={en.viewer.actualSize} title={en.viewer.actualSizeHint} className="flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-white/10 px-2.5 text-xs text-gray-300 transition-all duration-300 hover:border-white/25 hover:text-white active:scale-95">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true"><path d="M15 3h6v6" /><path d="M9 21H3v-6" /><path d="M21 3l-7 7" /><path d="M3 21l7-7" /></svg>
-            <span className="hidden sm:inline">اندازه اصلی</span>
+            <span className="hidden sm:inline">{en.viewer.actualSize}</span>
           </button>
-          <button type="button" onClick={() => zoomBy(ZOOM_STEP)} disabled={zoom >= MAX_ZOOM} aria-label="بزرگ‌نمایی" title="بزرگ‌نمایی" className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/10 text-gray-300 transition-all duration-300 hover:border-white/25 hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-40">
+          <button type="button" onClick={() => zoomBy(ZOOM_STEP)} disabled={zoom >= MAX_ZOOM} aria-label={en.viewer.zoomIn} title={en.viewer.zoomIn} className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/10 text-gray-300 transition-all duration-300 hover:border-white/25 hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-40">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /><path d="M11 8v6" /><path d="M8 11h6" /></svg>
           </button>
-          <button type="button" onClick={toggleFullscreen} aria-label={fullscreen ? 'خروج از تمام‌صفحه' : 'نمایش تمام‌صفحه'} title="تمام‌صفحه" className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/10 text-gray-300 transition-all duration-300 hover:border-white/25 hover:text-white active:scale-95">
+          <button type="button" onClick={toggleFullscreen} aria-label={fullscreen ? en.viewer.exitFullscreen : en.viewer.fullscreen} title={en.viewer.fullscreen} className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/10 text-gray-300 transition-all duration-300 hover:border-white/25 hover:text-white active:scale-95">
             {fullscreen ? (
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3" /><path d="M21 8h-3a2 2 0 0 1-2-2V3" /><path d="M3 16h3a2 2 0 0 1 2 2v3" /><path d="M16 21v-3a2 2 0 0 1 2-2h3" /></svg>
             ) : (
@@ -178,7 +178,7 @@ export default function ImageViewer({ src, alt }: Props) {
         ref={scrollRef}
         role="application"
         tabIndex={0}
-        aria-label={`نمایشگر بزرگ ${alt}`}
+        aria-label={`${en.viewer.title}: ${alt}`}
         onKeyDown={onKeyDown}
         onWheel={onWheel}
         onPointerDown={onPointerDown}
@@ -200,7 +200,7 @@ export default function ImageViewer({ src, alt }: Props) {
       </div>
 
       <p className="border-t border-white/10 bg-white/[0.03] px-4 py-2.5 text-center text-[11px] text-gray-500 md:text-xs">
-        برای بزرگ‌نمایی Ctrl + چرخ ماوس را بچرخانید • برای جابه‌جایی تصویر بزرگ‌شده بکشید • کلیدهای + و − و 0
+        {en.viewer.hint}
       </p>
     </div>
   );

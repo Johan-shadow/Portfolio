@@ -1,5 +1,6 @@
 import nodemailer from "nodemailer";
 import { NextRequest, NextResponse } from "next/server";
+import { en } from "@/lib/i18n/en";
 
 export async function POST(req: NextRequest) {
   try {
@@ -14,12 +15,14 @@ export async function POST(req: NextRequest) {
     });
 
     await transporter.sendMail({
-      from: `"${name}" <${process.env.SMTP_USER}>`, // بهتره همیشه از ایمیل خودت باشه
-      replyTo: email, // اینطوری می‌تونی ریپلای کنی به کاربر
+      // Always send from your own address so the provider accepts it.
+      from: `"${name}" <${process.env.SMTP_USER}>`,
+      // Reply goes straight back to the visitor.
+      replyTo: email,
       to: process.env.MY_EMAIL,
-      subject: "پیام جدید از فرم سایت",
+      subject: en.email.subject,
       text: message,
-      html: `<p>${message}</p><p>فرستنده: ${name} - ${email}</p>`,
+      html: `<p>${message}</p><p>${en.email.senderLabel}: ${name} - ${email}</p>`,
     });
 
     return NextResponse.json({ success: true });

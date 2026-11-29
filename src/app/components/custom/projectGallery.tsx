@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import Image from 'next/image';
 import ImageViewer from './imageViewer';
 import { assetUrl } from '@/lib/assetUrl';
+import { en } from '@/lib/i18n/en';
 
 type Props = {
   images: string[];
@@ -56,7 +57,7 @@ export default function ProjectGallery({ images, projectTitle }: Props) {
 
   const selectImage = (index: number) => {
     setSelected(index);
-    // Ensure the chosen thumbnail stays reachable for "Show more" flow.
+    // Ensure the chosen thumbnail stays reachable for the "Show more" flow.
     if (index >= visibleCount) setVisibleCount(Math.ceil((index + 1) / PAGE_SIZE) * PAGE_SIZE);
   };
 
@@ -65,27 +66,27 @@ export default function ProjectGallery({ images, projectTitle }: Props) {
   return (
     <div className="flex w-full flex-col gap-5">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h2 className="bg-gradient-to-l from-[#6366f1] to-[#a855f7] bg-clip-text text-2xl font-bold text-transparent md:text-3xl">
-          گالری تصاویر
+        <h2 className="bg-gradient-to-r from-[#6366f1] to-[#a855f7] bg-clip-text text-2xl font-bold text-transparent md:text-3xl">
+          {en.projects.gallery.title}
         </h2>
-        <span className="text-xs text-gray-400 md:text-sm">{activeImages.length} تصویر</span>
+        <span className="text-xs text-gray-400 md:text-sm">{en.projects.gallery.imageCount(activeImages.length)}</span>
       </div>
 
       {hasThemeFilters ? (
-        <div className="flex flex-wrap items-center gap-2.5" role="group" aria-label="فیلتر تصاویر بر اساس تم">
-          <span className="ml-1 text-xs text-gray-400">نمایش بر اساس تم:</span>
+        <div className="flex flex-wrap items-center gap-2.5" role="group" aria-label={en.projects.gallery.themeFilterLabel}>
+          <span className="me-1 text-xs text-gray-400">{en.projects.gallery.themeLabel}</span>
           <button
             type="button"
             onClick={() => selectTheme('dark')}
             aria-pressed={theme === 'dark'}
             className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-all duration-300 md:text-sm ${
               theme === 'dark'
-                ? 'border-transparent bg-gradient-to-l from-[#4f52c9] to-[#8644c5] text-white shadow-lg shadow-purple-500/25'
+                ? 'border-transparent bg-gradient-to-r from-[#4f52c9] to-[#8644c5] text-white shadow-lg shadow-purple-500/25'
                 : 'border-white/10 bg-white/5 text-gray-300 hover:bg-white/10'
             }`}
           >
             <span className="h-2.5 w-2.5 rounded-full bg-slate-900 ring-1 ring-white/40" />
-            حالت تاریک
+            {en.projects.gallery.dark}
             <span className="text-[10px] opacity-70">({groups.dark.length})</span>
           </button>
           <button
@@ -94,42 +95,45 @@ export default function ProjectGallery({ images, projectTitle }: Props) {
             aria-pressed={theme === 'light'}
             className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-all duration-300 md:text-sm ${
               theme === 'light'
-                ? 'border-transparent bg-gradient-to-l from-[#4f52c9] to-[#8644c5] text-white shadow-lg shadow-purple-500/25'
+                ? 'border-transparent bg-gradient-to-r from-[#4f52c9] to-[#8644c5] text-white shadow-lg shadow-purple-500/25'
                 : 'border-white/10 bg-white/5 text-gray-300 hover:bg-white/10'
             }`}
           >
             <span className="h-2.5 w-2.5 rounded-full bg-white ring-1 ring-black/20" />
-            حالت روشن
+            {en.projects.gallery.light}
             <span className="text-[10px] opacity-70">({groups.light.length})</span>
           </button>
         </div>
       ) : null}
 
       {/* ── Interactive viewer ─────────────────────────────────────────── */}
-      <ImageViewer src={assetUrl(selectedImage)} alt={`تصویر ${selectedIndex + 1} از ${projectTitle}`} />
+      <ImageViewer
+        src={assetUrl(selectedImage)}
+        alt={en.projects.gallery.imageAlt(selectedIndex + 1, activeImages.length, projectTitle)}
+      />
 
       {/* ── Viewer navigation ──────────────────────────────────────────── */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
           onClick={() => goTo(-1)}
-          aria-label="تصویر قبلی"
+          aria-label={en.projects.gallery.previous}
           className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs text-gray-300 transition-all duration-300 hover:border-white/25 hover:text-white active:scale-95 md:text-sm"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-4 w-4"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
-          قبلی
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-4 w-4 rotate-180"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+          {en.projects.gallery.previous}
         </button>
-        <span className="english-font text-xs text-gray-500 md:text-sm">
+        <span className="text-xs text-gray-500 md:text-sm">
           {selectedIndex + 1} / {activeImages.length}
         </span>
         <button
           type="button"
           onClick={() => goTo(1)}
-          aria-label="تصویر بعدی"
+          aria-label={en.projects.gallery.next}
           className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs text-gray-300 transition-all duration-300 hover:border-white/25 hover:text-white active:scale-95 md:text-sm"
         >
-          بعدی
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-4 w-4 rotate-180"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+          {en.projects.gallery.next}
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-4 w-4"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
         </button>
       </div>
 
@@ -142,9 +146,9 @@ export default function ProjectGallery({ images, projectTitle }: Props) {
               key={image}
               type="button"
               onClick={() => selectImage(index)}
-              aria-label={`نمایش تصویر ${index + 1} در نمایشگر`}
+              aria-label={en.projects.gallery.viewThumb(index + 1)}
               aria-current={isSelected ? 'true' : undefined}
-              title={`تصویر ${index + 1}`}
+              title={en.projects.gallery.thumbTitle(index + 1)}
               className={`group relative aspect-[16/10] cursor-pointer overflow-hidden rounded-2xl border transition-all duration-300 ${
                 isSelected
                   ? 'border-[#a78bfa] ring-2 ring-[#6366f1]/50 shadow-lg shadow-purple-500/20'
@@ -153,7 +157,7 @@ export default function ProjectGallery({ images, projectTitle }: Props) {
             >
               <Image
                 src={assetUrl(image)}
-                alt={`تصویر ${index + 1} از ${projectTitle}`}
+                alt={en.projects.gallery.thumbAlt(index + 1, projectTitle)}
                 fill
                 sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 25vw"
                 quality={72}
@@ -166,7 +170,7 @@ export default function ProjectGallery({ images, projectTitle }: Props) {
                 }`}
               />
               <span
-                className={`absolute bottom-2 right-2 rounded-md px-1.5 py-0.5 text-[10px] font-medium transition-all duration-300 ${
+                className={`absolute bottom-2 left-2 rounded-md px-1.5 py-0.5 text-[10px] font-medium transition-all duration-300 ${
                   isSelected ? 'bg-[#6366f1] text-white' : 'bg-black/60 text-white/80 opacity-0 group-hover:opacity-100'
                 }`}
               >
@@ -190,8 +194,8 @@ export default function ProjectGallery({ images, projectTitle }: Props) {
               onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
               className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-5 py-2.5 text-sm text-gray-200 transition-all duration-300 hover:scale-105 hover:bg-white/10 active:scale-95"
             >
-              نمایش تصاویر بیشتر
-              <span className="text-xs text-gray-400">({remaining} تصویر)</span>
+              {en.projects.gallery.showMore}
+              <span className="text-xs text-gray-400">({en.projects.gallery.remaining(remaining)})</span>
             </button>
           ) : null}
           {visibleCount > PAGE_SIZE ? (
@@ -200,7 +204,7 @@ export default function ProjectGallery({ images, projectTitle }: Props) {
               onClick={() => setVisibleCount(PAGE_SIZE)}
               className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-transparent px-5 py-2.5 text-sm text-gray-300 transition-all duration-300 hover:bg-white/5"
             >
-              نمایش کمتر
+              {en.projects.gallery.showLess}
             </button>
           ) : null}
         </div>

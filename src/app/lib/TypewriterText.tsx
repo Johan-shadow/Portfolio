@@ -26,14 +26,14 @@ const TypeWriterText = ({ words, className, loop, cursorStyle, typeSpeed, delete
 
   if (reduceMotion) {
     return (
-      <span dir="rtl" className={`whitespace-nowrap ${className}`}>
+      <span className={`whitespace-nowrap ${className}`}>
         {words[0]}
       </span>
     );
   }
 
   return (
-    <span dir="rtl" className={`whitespace-nowrap ${className}`}>
+    <span className={`whitespace-nowrap ${className}`}>
       <Typewriter
         words={words}
         loop={loop}

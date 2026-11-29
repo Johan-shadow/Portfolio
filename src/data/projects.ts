@@ -1,4 +1,6 @@
-export type ProjectCategory = 'کدنویسی اختصاصی' | 'وردپرس و المنتور' | 'فروشگاهی';
+import { en, type ProjectCategoryId, type ProjectSlug, type RepoLabelKey } from '@/lib/i18n/en';
+
+export type ProjectCategory = ProjectCategoryId;
 
 export type ProjectRepo = {
   label: string;
@@ -6,7 +8,7 @@ export type ProjectRepo = {
 };
 
 export type ProjectItem = {
-  slug: string;
+  slug: ProjectSlug;
   title: string;
   desc: string;
   longDesc: string;
@@ -21,214 +23,92 @@ export type ProjectItem = {
   year?: string;
 };
 
-const cover = (slug: string) => `/portfolio-assets/${slug}/Cover.png`;
+type ProjectStructure = {
+  slug: ProjectSlug;
+  category: ProjectCategory;
+  demo?: string;
+  repos?: { labelKey: RepoLabelKey; href: string }[];
+};
 
-export const projects: ProjectItem[] = [
+const cover = (slug: ProjectSlug) => `/portfolio-assets/${slug}/Cover.png`;
+
+const structure: ProjectStructure[] = [
   {
     slug: 'biastore',
-    title: 'BiaStore',
-    desc: 'فروشگاه اینترنتی فارسی‌زبان برای محصولات دیجیتال و گیمینگ، با کاتالوگ محصولات، سبد خرید، پرداخت از کیف پول و پنل مشتری.',
-    longDesc:
-      'BiaStore فروشگاه مشتری‌محور یک کسب‌وکار محصولات دیجیتال گیمینگ است. بازدیدکنندگان می‌توانند دسته‌بندی‌ها و صفحه محصولات را مرور کنند، سبد خرید و فهرست علاقه‌مندی بسازند، پرداخت را از طریق کیف پول انجام دهند و سفارش‌های خود را در پنل شخصی پیگیری کنند. فرانت‌اند Next.js داده‌ها را از REST API مبتنی بر Express دریافت می‌کند، برای وضعیت کلاینت از Redux Toolkit و برای دریافت داده از SWR استفاده می‌کند و حساب مشتری را از طریق ورود با Steam و ثبت لینک تبادل به هویت استیم متصل می‌کند. رابط کاربری کاملاً راست‌چین است و از تم روشن و تیره پشتیبانی می‌کند.',
-    src: cover('biastore'),
-    category: 'فروشگاهی',
-    techs: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Redux Toolkit', 'SWR', 'Node.js', 'Express', 'SQLite'],
-    features: [
-      'کاتالوگ فروشگاه و صفحه جزئیات محصول',
-      'سبد خرید، علاقه‌مندی‌ها، تسویه و پیگیری سفارش',
-      'کیف پول، تیکت پشتیبانی و پنل حساب مشتری',
-      'ورود با Steam و اتصال لینک تبادل',
-      'اتصال به REST API و بک‌اند Express',
-      'رابط راست‌چین فارسی با تم روشن و تیره',
-    ],
+    category: 'ecommerce',
     demo: 'https://biastore.ir',
     repos: [
-      { label: 'ریپازیتوری فرانت‌اند', href: 'https://github.com/smystm/Shopify' },
-      { label: 'ریپازیتوری بک‌اند', href: 'https://github.com/smystm/Shopify-Back' },
+      { labelKey: 'frontend', href: 'https://github.com/smystm/Shopify' },
+      { labelKey: 'backend', href: 'https://github.com/smystm/Shopify-Back' },
     ],
-    year: '۲۰۲۶',
   },
   {
     slug: 'biastore-admin',
-    title: 'پنل مدیریت BiaStore',
-    desc: 'داشبورد مدیریت BiaStore برای محصولات، سفارش‌ها، کاربران، سطوح دسترسی و اتوماسیون موجودی و معاملات Steam.',
-    longDesc:
-      'پنل مدیریت BiaStore بخش کارکنان همان محصول است. این پنل مدیریت محصولات و سفارش‌ها، حساب مشتریان و کارکنان و دسترسی نقش‌محور را در چهار سطح مدیر، ویرایشگر، مشاهده‌گر و مشتری فراهم می‌کند. یک ربات اختصاصی Steam با ورود و تأیید دومرحله‌ای، موجودی را می‌خواند، پیشنهاد تبادل ارسال و دریافت می‌کند و تراکنش‌ها را تأیید می‌کند. قیمت اقلام استیم از بازار عمومی به دلار دریافت و با نرخ ذخیره‌شده در تنظیمات فروشگاه به تومان تبدیل می‌شود. وضعیت پیشنهادهای تبادل با Steam همگام‌سازی می‌شود تا فروش‌هایی که در زمان راه‌اندازی مجدد پذیرفته شده‌اند از دست نروند.',
-    src: cover('biastore-admin'),
-    category: 'کدنویسی اختصاصی',
-    techs: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express', 'SQLite', 'Steam TradeOfferManager'],
-    features: [
-      'مدیریت محصولات، سفارش‌ها و کاربران',
-      'چهار سطح دسترسی: مدیر، ویرایشگر، مشاهده‌گر و مشتری',
-      'ربات Steam با تأیید Steam Guard',
-      'مدیریت خودکار موجودی و پیشنهادهای تبادل',
-      'دریافت قیمت دلاری و تبدیل به تومان',
-      'گزارش‌ها، تنظیمات و ابزار همگام‌سازی مدیر',
-    ],
+    category: 'custom',
     repos: [
-      { label: 'ریپازیتوری فرانت‌اند', href: 'https://github.com/smystm/Shopify' },
-      { label: 'ریپازیتوری بک‌اند', href: 'https://github.com/smystm/Shopify-Back' },
+      { labelKey: 'frontend', href: 'https://github.com/smystm/Shopify' },
+      { labelKey: 'backend', href: 'https://github.com/smystm/Shopify-Back' },
     ],
-    year: '۲۰۲۶',
   },
   {
     slug: 'itsmify',
-    title: 'ITSMIFY',
-    desc: 'سامانه در حال توسعه مدیریت دارایی‌ها و خدمات فناوری اطلاعات برای ثبت کارکنان، تجهیزات و سوابق نگهداری.',
-    longDesc:
-      'ITSMIFY یک سامانه سازمانی مدیریت دارایی‌ها و خدمات فناوری اطلاعات است که برای استقرار در اداره کل نوسازی مدارس استان قم در حال توسعه است. نسخه فعلی شامل مدیریت کارکنان و واحدهای سازمانی، موجودی دارایی‌های سخت‌افزاری، نرم‌افزاری و شبکه‌ای، فرآیند تحویل و بازگشت دارایی با تاریخچه غیرقابل‌تغییر، سوابق نگهداری و بازرسی، داشبوردهای نقش‌محور و پروفایل شخصی کارکنان است. حساب‌ها توسط مدیر ساخته می‌شوند و کاربر در اولین ورود باید گذرواژه موقت را تغییر دهد؛ دسترسی هر صفحه و مسیر API جداگانه در سرور بررسی می‌شود. این پروژه هنوز در حال تکمیل است و به‌عنوان پیاده‌سازی کامل ITIL 4 یا سامانه تیکتینگ معرفی نمی‌شود.',
-    src: cover('itsmify'),
-    category: 'کدنویسی اختصاصی',
-    techs: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Prisma ORM', 'Tailwind CSS', 'Motion', 'Animate UI'],
-    features: [
-      'مدیریت کارکنان و واحدهای سازمانی',
-      'موجودی دارایی‌های سخت‌افزاری، نرم‌افزاری و شبکه‌ای',
-      'تحویل، بازگشت و تاریخچه غیرقابل‌تغییر دارایی',
-      'سوابق نگهداری، بهره‌برداری و بازرسی',
-      'داشبورد مدیر و کارمند بر اساس نقش',
-      'تقویم جلالی و رابط راست‌چین فارسی',
-    ],
+    category: 'custom',
     demo: 'https://itsmify.vercel.app/',
-    repos: [{ label: 'ریپازیتوری گیت‌هاب', href: 'https://github.com/smystm/Itsmify' }],
-    year: '۲۰۲۶',
+    repos: [{ labelKey: 'github', href: 'https://github.com/smystm/Itsmify' }],
   },
   {
     slug: 'developer-portfolio',
-    title: 'پورتفولیو شخصی',
-    desc: 'وب‌سایت شخصی توسعه‌دهنده با Next.js App Router، صفحه‌های پروژه تایپ‌شده، انیمیشن اسکرول و فرم‌های تماس.',
-    longDesc:
-      'این پورتفولیو همان سایتی است که در حال مشاهده آن هستید. سایت با Next.js App Router ساخته شده و پروفایل توسعه‌دهنده، پروژه‌های منتخب، معرفی تیم و راه‌های ارتباطی را نمایش می‌دهد. رابط کاربری با Tailwind CSS، انیمیشن‌های اسکرول AOS، تصاویر Lottie و کامپوننت‌های مشترک کارت پروژه و صفحه جزئیات پیاده‌سازی شده است. صفحه‌های پروژه به‌صورت استاتیک از یک مدل داده تایپ‌شده ساخته می‌شوند و فرم‌های تماس و درخواست پروژه به Route Handlerهای Next.js ارسال می‌شوند.',
-    src: cover('portfolio'),
-    category: 'کدنویسی اختصاصی',
-    techs: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'AOS', 'Lottie', 'Nodemailer'],
-    features: [
-      'صفحه‌های رندر‌شده در سرور با App Router',
-      'داده تایپ‌شده پروژه‌ها و مسیرهای استاتیک جزئیات',
-      'کامپوننت‌های اختصاصی Tailwind و تم تیره',
-      'انیمیشن‌های اسکرول AOS و دارایی‌های Lottie',
-      'چیدمان واکنش‌گرا و راست‌چین',
-      'فرم تماس و درخواست پروژه با ارسال ایمیل',
-    ],
+    category: 'custom',
     demo: 'https://coder-jetcity.vercel.app/',
-    repos: [{ label: 'ریپازیتوری گیت‌هاب', href: 'https://github.com/smystm/portfolio' }],
-    year: '۲۰۲۶',
+    repos: [{ labelKey: 'github', href: 'https://github.com/smystm/portfolio' }],
   },
   {
     slug: 'double-mountain',
-    title: 'Double Mountain',
-    desc: 'وب‌سایت آموزشی چندصفحه‌ای با بیش از ۳۰ صفحه HTML، CSS، Tailwind CSS و JavaScript که برای بازنویسی با React تحویل داده شد.',
-    longDesc:
-      'Double Mountain یک وب‌سایت آموزشی چندصفحه‌ای است که به‌صورت فرانت‌اند استاتیک تحویل داده شد. این پروژه بیش از ۳۰ صفحه HTML دست‌ساز شامل فهرست دوره‌ها، معرفی دوره، درس‌های متنی، صوتی و ویدیویی، مقاله‌ها، آزمون‌ها، داشبورد، حساب کاربری، گواهی‌ها، تیکت‌ها و صفحه‌های ورود و ثبت‌نام دارد. صفحه‌ها با هدر، فوتر و الگوهای رابط مشترک به‌صورت جداگانه طراحی شده‌اند و سپس برای تبدیل به اپلیکیشن React به کارفرما تحویل داده شده‌اند. نسخه تحویلی HTML، CSS و JavaScript است و اپلیکیشن React نیست.',
-    src: cover('double-mountain'),
-    category: 'کدنویسی اختصاصی',
-    techs: ['HTML5', 'CSS3', 'Tailwind CSS', 'JavaScript'],
-    features: [
-      'بیش از ۳۰ صفحه HTML با طراحی اختصاصی',
-      'الگوهای فهرست دوره و صفحه درس',
-      'چیدمان درس متنی، صوتی و ویدیویی',
-      'داشبورد دانشجو، آزمون و گواهی',
-      'چیدمان راست‌چین و واکنش‌گرا با Tailwind CSS',
-      'تحویل برای بازنویسی با React توسط کارفرما',
-    ],
-    repos: [{ label: 'ریپازیتوری گیت‌هاب', href: 'https://github.com/smystm/double-mountain' }],
-    year: '۲۰۲۴',
+    category: 'custom',
+    repos: [{ labelKey: 'github', href: 'https://github.com/smystm/double-mountain' }],
   },
   {
     slug: 'saulify',
-    title: 'Saulify',
-    desc: 'ابزار متن‌باز و فقط‌خواندنی تحلیل مخزن‌های GitHub که گزارش بازبینی کد مبتنی بر شواهد تولید می‌کند.',
-    longDesc:
-      'Saulify مخزن‌های عمومی GitHub را بدون اجرای کد آن‌ها تحلیل می‌کند. این ابزار آدرس مخزن را اعتبارسنجی می‌کند، فراداده و مجموعه محدودی از فایل‌های منبع را از طریق GitHub REST API می‌خواند و قواعد ایستا، تحلیل AST، شاخص‌های کیفیت کد، سیگنال‌های معماری و بررسی وابستگی‌ها را ترکیب می‌کند. یافته‌ها به‌صورت شفاف به شواهد اندازه‌گیری‌شده و پیشنهادهای مشورتی تفکیک می‌شوند. خروجی اختیاری بازبینی با هوش مصنوعی با اسکیمای Zod اعتبارسنجی می‌شود و مسیر فایل‌ها و محدوده خطوط با منبع دریافت‌شده مقایسه می‌گردد. گزارش‌ها در حافظه نشست مرورگر می‌مانند و رابط کاربری از انگلیسی و فارسی پشتیبانی می‌کند.',
-    src: cover('saulify'),
-    category: 'کدنویسی اختصاصی',
-    techs: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Zod', 'GitHub REST API'],
-    features: [
-      'تحلیل فقط‌خواندنی مخزن‌های عمومی',
-      'بررسی ایستا، AST، وابستگی و کیفیت کد',
-      'سیگنال‌های معماری و کدهای تکراری',
-      'یافته‌های متصل به شواهد با فیلتر شدت',
-      'بازبینی اختیاری با هوش مصنوعی و اعتبارسنجی اسکیما',
-      'رابط کاربری انگلیسی و فارسی',
-    ],
+    category: 'custom',
     demo: 'https://saulify.vercel.app/',
-    repos: [{ label: 'ریپازیتوری گیت‌هاب', href: 'https://github.com/smystm/Saulify' }],
-    year: '۲۰۲۶',
+    repos: [{ labelKey: 'github', href: 'https://github.com/smystm/Saulify' }],
   },
   {
     slug: 'pishgaman',
-    title: 'Pishgaman',
-    desc: 'وب‌سایت شرکتی یک استارتاپ خدمات دیجیتال که صفحه‌به‌صفحه با WordPress و Elementor طراحی شد.',
-    longDesc:
-      'Pishgaman یک استارتاپ ارائه‌دهنده خدمات دیجیتال و راهکارهای وب‌سایت برای کسب‌وکارها را معرفی می‌کرد. سایت روی WordPress ساخته شد و به‌طور کامل با Elementor طراحی شد؛ بدون استفاده از قالب آماده، هر صفحه به‌صورت اختصاصی حول خدمات شرکت چیده شد. تمرکز کار روی چیدمان صفحه، سلسله‌مراتب بصری، نمایش واکنش‌گرا و بخش‌های قابل استفاده مجدد Elementor بود، نه قابلیت‌های بک‌اند اختصاصی.',
-    src: cover('pishgaman'),
-    category: 'وردپرس و المنتور',
-    techs: ['WordPress', 'Elementor', 'CSS3'],
-    features: [
-      'پیاده‌سازی با WordPress و Elementor',
-      'چیدمان اختصاصی صفحه‌ها بدون قالب آماده',
-      'صفحه‌های خدمات و تماس',
-      'نمایش واکنش‌گرا',
-      'بخش‌های قابل استفاده مجدد Elementor',
-    ],
+    category: 'wordpress',
   },
   {
     slug: 'custom-profile',
-    title: 'Custom Profile',
-    desc: 'قالب سبک و واکنش‌گرای پروفایل و رزومه شخصی با HTML، CSS، Bootstrap 4 و JavaScript.',
-    longDesc:
-      'Custom Profile یک صفحه پروفایل فرانت‌اند است که برای ساده‌کردن مدیریت اطلاعات شخصی و رزومه ساخته شد. این قالب شامل بخش معرفی، اطلاعات تکمیلی و مهارت‌ها با شاخص پیشرفت و بخش پروژه‌ها است و بخش سفارشی‌سازی برای افزودن مهارت و پروژه دارد. قالب واکنش‌گراست، چیدمانی شبیه اپلیکیشن موبایل دارد و فقط با HTML، CSS، Bootstrap و JavaScript پیاده‌سازی شده است.',
-    src: cover('custom-profile'),
-    category: 'کدنویسی اختصاصی',
-    techs: ['HTML5', 'CSS3', 'Bootstrap 4', 'JavaScript'],
-    features: [
-      'بخش معرفی، مهارت‌ها و پروژه‌ها',
-      'نمایش مهارت‌ها با شاخص پیشرفت',
-      'محتوای قابل سفارشی‌سازی',
-      'چیدمان واکنش‌گرا شبیه اپلیکیشن موبایل',
-      'بدون نیاز به مرحله ساخت یا بک‌اند',
-    ],
+    category: 'custom',
     demo: 'https://smystm.github.io/custom-profile/',
-    repos: [{ label: 'ریپازیتوری گیت‌هاب', href: 'https://github.com/smystm/custom-profile' }],
-    year: '۲۰۲۴',
+    repos: [{ labelKey: 'github', href: 'https://github.com/smystm/custom-profile' }],
   },
   {
     slug: 'reference-theme',
-    title: 'ReferenceTheme',
-    desc: 'قالب سبک وب‌سایت با HTML، CSS، Bootstrap 4 و JavaScript برای استفاده به‌عنوان مرجع فرانت‌اند.',
-    longDesc:
-      'ReferenceTheme یک قالب سبک فرانت‌اند است که به‌عنوان مرجع برای کارهای آینده ساخته شد. این قالب شامل هدر، فوتر و شش بخش محتوایی با باکس‌های قابل استفاده مجدد، اسلایدر، جعبه‌های آیکون، متن متحرک و اسکرولر سفارشی JavaScript است. ساختار HTML، استایل‌ها و اسکریپت‌ها خوانا نگه داشته شده‌اند تا قالب قابل تطبیق باشد و صرفاً یک قالب آماده و دست‌نخورده نباشد.',
-    src: cover('reference-theme'),
-    category: 'کدنویسی اختصاصی',
-    techs: ['HTML5', 'CSS3', 'Bootstrap 4', 'JavaScript'],
-    features: [
-      'هدر، فوتر و شش بخش قابل استفاده مجدد',
-      'اسلایدر و جعبه‌های محتوایی آیکون‌دار',
-      'اسکرولر متحرک سفارشی',
-      'انیمیشن‌های متنی',
-      'HTML، CSS و JavaScript خوانا',
-    ],
+    category: 'custom',
     demo: 'https://smystm.github.io/ReferenceTheme/',
-    repos: [{ label: 'ریپازیتوری گیت‌هاب', href: 'https://github.com/smystm/ReferenceTheme' }],
-    year: '۲۰۲۴',
+    repos: [{ labelKey: 'github', href: 'https://github.com/smystm/ReferenceTheme' }],
   },
   {
     slug: 'carnial',
-    title: 'Carnial',
-    desc: 'شخصی‌سازی فرانت‌اند قالب داشبورد Metronic برای مفهوم مدیریت نمایشگاه خودرو و خودروها.',
-    longDesc:
-      'Carnial یک پروژه شخصی‌سازی داشبورد بر پایه قالب موجود Metronic است. کامپوننت‌ها و چیدمان قالب اصلی برای مفهوم مدیریت نمایشگاه خودرو و خودروها تطبیق داده شد و صفحه‌های داشبورد، نمودارها، ویجت‌ها و ناوبری سفارشی‌سازی شدند. این پروژه فقط فرانت‌اند است و بک‌اند اختصاصی ندارد؛ فریم‌ورک Metronic نیز در این کار توسعه داده نشده است.',
-    src: cover('carnial'),
-    category: 'کدنویسی اختصاصی',
-    techs: ['HTML5', 'CSS3', 'JavaScript', 'Metronic'],
-    features: [
-      'شخصی‌سازی داشبورد Metronic',
-      'مفهوم داشبورد نمایشگاه و مدیریت خودرو',
-      'صفحه‌های نمودار و ویجت',
-      'ناوبری و چیدمان واکنش‌گرا',
-      'فقط فرانت‌اند و بدون بک‌اند اختصاصی',
-    ],
+    category: 'custom',
     demo: 'https://smystm.github.io/carnial/dashboard/main.html',
-    repos: [{ label: 'ریپازیتوری گیت‌هاب', href: 'https://github.com/smystm/carnial' }],
-    year: '۲۰۲۴',
+    repos: [{ labelKey: 'github', href: 'https://github.com/smystm/carnial' }],
   },
 ];
+
+export const projects: ProjectItem[] = structure.map((project) => {
+  const copy = en.projects.items[project.slug];
+
+  return {
+    slug: project.slug,
+    src: cover(project.slug),
+    category: project.category,
+    demo: project.demo,
+    repos: project.repos?.map((repo) => ({
+      label: en.projects.repoLabels[repo.labelKey],
+      href: repo.href,
+    })),
+    ...copy,
+  };
+});

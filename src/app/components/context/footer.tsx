@@ -1,19 +1,20 @@
 import Link from 'next/link'
 import BackToTop from './BackToTop'
+import { en } from '@/lib/i18n/en'
 
 const quickLinks = [
-  { label: 'خانه', href: '/#home' },
-  { label: 'نمونه‌کارها', href: '/projects' },
-  { label: 'درباره من', href: '/#about' },
-  { label: 'مهارت‌ها', href: '/#showcase' },
-  { label: 'تماس با من', href: '/#contact' },
+  { label: en.footer.quickLinks[0], href: '/#home' },
+  { label: en.footer.quickLinks[1], href: '/projects' },
+  { label: en.footer.quickLinks[2], href: '/#about' },
+  { label: en.footer.quickLinks[3], href: '/#showcase' },
+  { label: en.footer.quickLinks[4], href: '/#contact' },
 ]
 
 const services = [
-  { label: 'طراحی و توسعه سایت', href: '/order-site' },
-  { label: 'توسعه فروشگاه اینترنتی', href: '/order-site' },
-  { label: 'توسعه فرانت‌اند', href: '/order-site' },
-  { label: 'اپلیکیشن وب اختصاصی', href: '/order-site' },
+  { label: en.footer.services[0], href: '/order-site' },
+  { label: en.footer.services[1], href: '/order-site' },
+  { label: en.footer.services[2], href: '/order-site' },
+  { label: en.footer.services[3], href: '/order-site' },
 ]
 
 const technologies = [
@@ -26,8 +27,8 @@ const technologies = [
 ]
 
 const telegramLinks = [
-  { label: 'تلگرام', handle: '@smy_shadow', href: 'https://t.me/smy_shadow' },
-  { label: 'تلگرام', handle: '@itsnobdy', href: 'https://t.me/itsnobdy' },
+  { label: en.footer.telegramLabel, handle: '@smy_shadow', href: 'https://t.me/smy_shadow' },
+  { label: en.footer.telegramLabel, handle: '@itsnobdy', href: 'https://t.me/itsnobdy' },
 ]
 
 function TelegramIcon({ className }: { className?: string }) {
@@ -58,7 +59,7 @@ function ExternalArrowIcon({ className }: { className?: string }) {
 function ColumnTitle({ children }: { children: React.ReactNode }) {
   return (
     <h3 className="flex items-center gap-2 text-sm font-bold text-white">
-      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-gradient-to-l from-[#6366f1] to-[#a855f7]" />
+      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-[#6366f1] to-[#a855f7]" />
       {children}
     </h3>
   )
@@ -71,10 +72,10 @@ function FooterLink({ href, external = false, children }: { href: string; extern
       {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
       className="group relative inline-flex items-center gap-1 text-[13px] text-gray-400 transition-colors duration-300 hover:text-[#a5b4fc]"
     >
-      <span aria-hidden="true" className="absolute inset-x-0 -bottom-0.5 h-px origin-right scale-x-0 rounded-full bg-gradient-to-l from-[#6366f1] to-[#a855f7] transition-transform duration-300 group-hover:scale-x-100" />
+      <span aria-hidden="true" className="absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#6366f1] to-[#a855f7] transition-transform duration-300 group-hover:scale-x-100" />
       <span className="relative">{children}</span>
       {external && (
-        <ExternalArrowIcon className="relative h-3 w-3 shrink-0 text-gray-600 transition-colors duration-300 group-hover:text-[#a5b4fc]" />
+        <ExternalArrowIcon className="relative h-3 w-3 shrink-0 -scale-x-100 text-gray-600 transition-colors duration-300 group-hover:text-[#a5b4fc]" />
       )}
     </a>
   )
@@ -98,7 +99,7 @@ function NavColumn({ label, title, items }: { label: string; title: string; item
 export default function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-white/10 bg-gradient-to-b from-[#0b0718] via-[#080511] to-[#0b0718]">
-      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-l from-transparent via-[#6366f1]/50 to-transparent" />
+      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#6366f1]/50 to-transparent" />
       <div aria-hidden="true" className="pointer-events-none absolute -top-40 right-1/4 h-72 w-72 rounded-full bg-[#6366f1]/10 blur-[100px]" />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-1/4 h-72 w-72 rounded-full bg-[#a855f7]/10 blur-[100px]" />
 
@@ -106,29 +107,28 @@ export default function Footer() {
         {/* Contact CTA band */}
         <section className="border-b border-white/10 pb-9 pt-10 text-center md:pt-12">
           <div className="mx-auto max-w-2xl">
-            <p className="text-xs font-medium text-[#a78bfa]">یک گفت‌وگوی کوتاه</p>
+            <p className="text-xs font-medium text-[#a78bfa]">{en.footer.cta.eyebrow}</p>
             <h2 className="mt-2 text-xl font-bold leading-relaxed text-white md:text-2xl">
-              پروژه‌ای در ذهن دارید؟ <span className="bg-gradient-to-l from-[#6366f1] to-[#a855f7] bg-clip-text text-transparent">مسیرش را با هم روشن کنیم.</span>
+              {en.footer.cta.titleLead}{' '}
+              <span className="bg-gradient-to-r from-[#6366f1] to-[#a855f7] bg-clip-text text-transparent">{en.footer.cta.titleAccent}</span>
             </h2>
-            <p className="mt-2 text-sm leading-7 text-gray-400">
-              برای سایت جدید، بازطراحی یا هر سوال فنی، در تلگرام در دسترس هستیم؛ معمولاً کمتر از یک روز کاری پاسخ می‌دهیم.
-            </p>
+            <p className="mt-2 text-sm leading-7 text-gray-400">{en.footer.cta.description}</p>
             <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
                 href="https://t.me/smy_shadow"
                 target="_blank"
                 rel="noreferrer"
-                className="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-l from-[#4f52c9] to-[#8644c5] px-5 py-3 text-sm font-medium text-white shadow-lg shadow-purple-500/25 transition-all duration-300 hover:scale-105 hover:shadow-purple-500/40 active:scale-95"
+                className="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#4f52c9] to-[#8644c5] px-5 py-3 text-sm font-medium text-white shadow-lg shadow-purple-500/25 transition-all duration-300 hover:scale-105 hover:shadow-purple-500/40 active:scale-95"
               >
                 <TelegramIcon className="h-4 w-4" />
-                گفت‌وگو در تلگرام
+                {en.footer.cta.telegram}
               </a>
               <Link
                 href="/order-site"
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-5 py-3 text-sm text-gray-200 transition-all duration-300 hover:bg-white/10 hover:text-white"
               >
-                شروع پروژه
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-4 w-4 rotate-180"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+                {en.footer.cta.order}
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-4 w-4"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
               </Link>
             </div>
           </div>
@@ -140,48 +140,44 @@ export default function Footer() {
           <div className="sm:col-span-2 lg:col-span-2">
             <Link href="/" className="group flex w-fit items-center gap-3">
               <span className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#4f52c9]/30 to-[#8644c5]/30 shadow-lg shadow-purple-500/10">
-                <span aria-hidden="true" className="absolute inset-0 -translate-x-full bg-gradient-to-l from-transparent via-white/40 to-transparent transition-transform duration-700 group-hover:translate-x-full rtl:translate-x-full rtl:group-hover:-translate-x-full" />
+                <span aria-hidden="true" className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="relative h-5 w-5 text-[#c4b5fd]"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
               </span>
               <span className="flex flex-col">
-                <span className="bg-gradient-to-l from-[#818cf8] to-[#c084fc] bg-clip-text text-base font-extrabold text-transparent">وب لب سیتی</span>
-                <span className="mt-0.5 text-[10px] font-medium tracking-wide text-gray-400">تیم توسعه و طراحی</span>
+                <span className="bg-gradient-to-r from-[#818cf8] to-[#c084fc] bg-clip-text text-base font-extrabold text-transparent">{en.nav.brand.name}</span>
+                <span className="mt-0.5 text-[10px] font-medium tracking-wide text-gray-400">{en.nav.brand.tagline}</span>
               </span>
             </Link>
 
-            <p className="mt-5 max-w-xs text-[13px] leading-7 text-gray-400">
-              ما یک تیم کوچک توسعه‌دهنده هستیم که روی ساخت سایت‌های سریع، تمیز و قابل‌اعتماد با Next.js و React تمرکز دارد؛ از رابط کاربری تا پیاده‌سازی بک‌اند، کنار کسب‌وکار شما هستیم.
-            </p>
-            <p className="mt-3 max-w-xs text-[13px] leading-7 text-gray-500">
-              تمرکز ما روی توسعه وب مدرن، فروشگاه‌های اینترنتی و اپلیکیشن‌های وب اختصاصی است.
-            </p>
+            <p className="mt-5 max-w-xs text-[13px] leading-7 text-gray-400">{en.footer.about[0]}</p>
+            <p className="mt-3 max-w-xs text-[13px] leading-7 text-gray-500">{en.footer.about[1]}</p>
 
             <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-[11px] text-emerald-300">
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              آماده همکاری
+              {en.footer.status}
             </div>
 
             <div className="mt-5 flex items-center gap-2">
-              <a href="https://t.me/smy_shadow" target="_blank" rel="noreferrer" aria-label="تلگرام @smy_shadow" title="تلگرام @smy_shadow" className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-gray-400 transition-all duration-300 hover:border-[#229ED9]/40 hover:bg-[#229ED9]/15 hover:text-[#229ED9]">
+              <a href="https://t.me/smy_shadow" target="_blank" rel="noreferrer" aria-label={`${en.a11y.telegram} @smy_shadow`} title={`${en.a11y.telegram} @smy_shadow`} className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-gray-400 transition-all duration-300 hover:border-[#229ED9]/40 hover:bg-[#229ED9]/15 hover:text-[#229ED9]">
                 <TelegramIcon className="h-4 w-4" />
               </a>
-              <a href="https://github.com/smystm" target="_blank" rel="noreferrer" aria-label="گیت‌هاب smystm" title="گیت‌هاب smystm" className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-gray-400 transition-all duration-300 hover:border-white/25 hover:bg-white/10 hover:text-white">
+              <a href="https://github.com/smystm" target="_blank" rel="noreferrer" aria-label={`${en.a11y.github} smystm`} title={`${en.a11y.github} smystm`} className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-gray-400 transition-all duration-300 hover:border-white/25 hover:bg-white/10 hover:text-white">
                 <GithubIcon className="h-4 w-4" />
               </a>
             </div>
           </div>
 
-          <NavColumn label="دسترسی سریع" title="دسترسی سریع" items={quickLinks} />
-          <NavColumn label="خدمات" title="خدمات" items={services} />
+          <NavColumn label={en.footer.columns.quickLinks} title={en.footer.columns.quickLinks} items={quickLinks} />
+          <NavColumn label={en.footer.columns.services} title={en.footer.columns.services} items={services} />
 
           {/* Technologies */}
           <div>
-            <ColumnTitle>تکنولوژی‌ها</ColumnTitle>
+            <ColumnTitle>{en.footer.columns.technologies}</ColumnTitle>
             <ul className="mt-4 flex flex-col gap-2">
               {technologies.map((tech) => (
                 <li key={tech.label} className="flex items-center gap-2.5 rounded-lg border border-white/5 bg-white/[0.03] px-3 py-2 text-[12px] text-gray-300 transition-colors duration-300 hover:border-purple-500/30 hover:bg-white/[0.06]">
                   <img src={tech.src} alt="" aria-hidden="true" className="h-4 w-4 object-contain" loading="lazy" decoding="async" />
-                  <span className="english-font">{tech.label}</span>
+                  <span>{tech.label}</span>
                 </li>
               ))}
             </ul>
@@ -189,7 +185,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <ColumnTitle>ارتباط با من</ColumnTitle>
+            <ColumnTitle>{en.footer.columns.contact}</ColumnTitle>
             <ul className="mt-4 flex flex-col gap-2">
               {telegramLinks.map((link) => (
                 <li key={link.href}>
@@ -199,7 +195,7 @@ export default function Footer() {
                     </span>
                     <span className="flex min-w-0 flex-col">
                       <span className="text-[11px] font-medium text-gray-300">{link.label}</span>
-                      <span dir="ltr" className="english-font text-[11px] text-gray-500 transition-colors group-hover:text-gray-300">{link.handle}</span>
+                      <span dir="ltr" className="text-[11px] text-gray-500 transition-colors group-hover:text-gray-300">{link.handle}</span>
                     </span>
                   </a>
                 </li>
@@ -210,8 +206,8 @@ export default function Footer() {
                     <GithubIcon className="h-4 w-4" />
                   </span>
                   <span className="flex min-w-0 flex-col">
-                    <span className="text-[11px] font-medium text-gray-300">گیت‌هاب</span>
-                    <span dir="ltr" className="english-font text-[11px] text-gray-500 transition-colors group-hover:text-gray-300">github.com/smystm</span>
+                    <span className="text-[11px] font-medium text-gray-300">{en.footer.githubLabel}</span>
+                    <span dir="ltr" className="text-[11px] text-gray-500 transition-colors group-hover:text-gray-300">github.com/smystm</span>
                   </span>
                 </a>
               </li>
@@ -222,9 +218,9 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 py-6 text-center sm:flex-row sm:text-start">
           <div className="flex flex-col gap-1">
-            <p className="text-sm font-bold text-gray-200">© ۲۰۲۵ وب لب سیتی. تمامی حقوق محفوظ است.</p>
+            <p className="text-sm font-bold text-gray-200">{en.footer.copyright}</p>
             <p className="text-[11px] text-gray-500">
-              ساخته‌شده با <span aria-hidden="true" className="text-[#a78bfa]">♥</span> توسط smy_shadow
+              {en.footer.builtWith} <span aria-hidden="true" className="text-[#a78bfa]">♥</span> {en.footer.builtBy}
             </p>
           </div>
           <BackToTop />

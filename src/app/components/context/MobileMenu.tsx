@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { en } from '@/lib/i18n/en';
 
 type MenuLink = {
   href: string
@@ -13,8 +14,8 @@ type MenuLink = {
 
 /**
  * Mobile navigation drawer for small screens (<lg).
- * Slides in from the right — the start side in the RTL layout — over a blurred
- * backdrop. Closes on backdrop click, Escape, or after picking a link.
+ * Slides in from the right over a blurred backdrop. Closes on backdrop click,
+ * Escape, or after picking a link.
  */
 export default function MobileMenu({ links }: { links: MenuLink[] }) {
   const [open, setOpen] = useState(false);
@@ -40,7 +41,7 @@ export default function MobileMenu({ links }: { links: MenuLink[] }) {
         onClick={() => setOpen(true)}
         aria-expanded={open}
         aria-haspopup="dialog"
-        aria-label="باز کردن منوی ناوبری"
+        aria-label={en.a11y.openMenu}
         className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-white/10 bg-white/5 text-gray-300 backdrop-blur-xl transition-all duration-300 hover:scale-105 hover:border-white/25 hover:text-white active:scale-95"
       >
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
@@ -66,15 +67,15 @@ export default function MobileMenu({ links }: { links: MenuLink[] }) {
         <aside
           role="dialog"
           aria-modal="true"
-          aria-label="منوی ناوبری"
+          aria-label={en.a11y.navMenu}
           className={`absolute inset-y-0 right-0 flex w-[82%] max-w-xs flex-col border-l border-white/5 bg-[#111827]/95 shadow-2xl shadow-black/40 backdrop-blur-2xl transition-transform duration-300 ease-out ${open ? 'translate-x-0' : 'translate-x-full'}`}
         >
           <div className="flex items-center justify-between border-b border-white/5 px-5 py-4">
-            <span className="text-lg font-bold bg-gradient-to-l from-[#6366f1] to-[#a855f7] bg-clip-text text-transparent">وب لب سیتی</span>
+            <span className="text-lg font-bold bg-gradient-to-r from-[#6366f1] to-[#a855f7] bg-clip-text text-transparent">{en.nav.brand.name}</span>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              aria-label="بستن منو"
+              aria-label={en.a11y.closeMenu}
               className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/10 text-gray-300 transition-all duration-300 hover:border-white/25 hover:text-white active:scale-95"
             >
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
@@ -94,7 +95,7 @@ export default function MobileMenu({ links }: { links: MenuLink[] }) {
                 >
                   <span
                     id={link.spanId}
-                    className={link.active ? 'bg-gradient-to-l from-[#6366f1] to-[#a855f7] bg-clip-text text-transparent' : undefined}
+                    className={link.active ? 'bg-gradient-to-r from-[#6366f1] to-[#a855f7] bg-clip-text text-transparent' : undefined}
                   >
                     {link.context}
                   </span>

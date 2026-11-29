@@ -4,10 +4,11 @@ import Ttlsec from '../../components/custom/ttlsec';
 import LinkBtn from '../../components/custom/linkBtn';
 import Badges from '../../components/custom/badges';
 import ProjectsGrid from './ProjectsGrid';
+import { en } from '@/lib/i18n/en';
 
 export const metadata: Metadata = {
-  title: 'نمونه‌کارها | وب لب سیتی',
-  description: 'نمونه‌کارهای توسعه‌ی وب؛ از فروشگاه اینترنتی و داشبورد مدیریتی تا سامانه‌های سازمانی، ابزارهای متن‌باز و قالب‌های فرانت‌اند',
+  title: en.meta.routes.projects.title,
+  description: en.meta.routes.projects.description,
 };
 
 export default function Projects() {
@@ -18,22 +19,22 @@ export default function Projects() {
           <div className="flex justify-center" data-aos="fade-down">
             <Badges
               className="flex gap-2 bg-black/40 backdrop-blur-xl sm:py-2.5"
-              classText="bg-gradient-to-l from-[#6366f1] to-[#a855f7] text-transparent bg-clip-text text-[.7rem] sm:text-[.9rem] font-medium"
-              title="از ایده تا اجرا، کنار شما هستیم"
+              classText="bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-transparent bg-clip-text text-[.7rem] sm:text-[.9rem] font-medium"
+              title={en.projects.index.badge}
               isBgradient={true}
             />
           </div>
           <div data-aos="fade-up">
             <Ttlsec
-              ttl="نمونه‌کارهای ما"
-              desc="مجموعه‌ای از پروژه‌های واقعی که در آن‌ها از طراحی رابط کاربری و توسعه‌ی فرانت‌اند تا معماری API و مدیریت داده حضور داشته‌ایم؛ از فروشگاه دیجیتال و داشبورد مدیریتی تا سامانه‌ی اموال سازمانی و ابزارهای متن‌باز. روی هر کارت بزنید تا جزئیات و تصاویر کامل پروژه را ببینید."
+              ttl={en.projects.index.title}
+              desc={en.projects.index.description}
               classDesc="desc text-center leading-9 text-gray-300"
             />
           </div>
           <ProjectsGrid />
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4 pt-6" data-aos="fade-up">
-            <LinkBtn titleBtn="سفارش سایت" isgradient={true} href="/order-site" />
-            <LinkBtn titleBtn="مشاوره رایگان" href="/consult" />
+            <LinkBtn titleBtn={en.projects.index.orderCta} isgradient={true} href="/order-site" />
+            <LinkBtn titleBtn={en.projects.index.consultCta} href="/consult" />
           </div>
         </div>
       </Section>

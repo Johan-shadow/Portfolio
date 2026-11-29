@@ -4,6 +4,7 @@ import Button from "../ui/buttons"
 import Link from "next/link"
 import Image from "next/image"
 import type { ProjectRepo } from "@/data/projects"
+import { en } from "@/lib/i18n/en"
 
 type propsTpl = {
     children: ReactNode
@@ -37,7 +38,7 @@ function Project({title,src,desc,slug,category,techs,demo,repo,priority}: props)
         {detailsHref ? (
           <Link
             href={detailsHref}
-            aria-label={`مشاهده جزئیات پروژه ${title}`}
+            aria-label={en.a11y.projectDetails(title)}
             className="absolute inset-0 z-10 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/70"
           />
         ) : null}
@@ -64,7 +65,7 @@ function Project({title,src,desc,slug,category,techs,demo,repo,priority}: props)
                         {techs && techs.length > 0 ? (
                           <div className="flex flex-wrap gap-2 pt-1">
                             {techs.slice(0, 3).map((t) => (
-                              <span key={t} className="english-font text-[10px] md:text-[11px] px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-gray-400">{t}</span>
+                              <span key={t} className="text-[10px] md:text-[11px] px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-gray-400">{t}</span>
                             ))}
                           </div>
                         ) : null}
@@ -73,25 +74,25 @@ function Project({title,src,desc,slug,category,techs,demo,repo,priority}: props)
                     <div className={`relative z-20 mt-auto flex flex-row justify-between items-center pt-4 text-xs md:text-sm ${detailsHref ? 'pointer-events-none' : ''}`}>
                         {detailsHref ? (
                           <span className="inline-flex gap-1.5 items-center px-4 py-2 rounded-lg bg-white/5 text-white/90 transition-all duration-300 group-hover:bg-white/10 group-hover:scale-105">
-                              <span>جزئیات</span>
-                              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 rotate-180"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                              <span>{en.projects.card.details}</span>
+                              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
                           </span>
                         ) : (
-                        <Button name="جزئیات" className="pointer-events-auto inline-flex gap-1.5 items-center px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-white/90 transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-purple-500/50 hover:cursor-pointer" choose="none" send="none">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 rotate-180"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                        <Button name={en.projects.card.details} className="pointer-events-auto inline-flex gap-1.5 items-center px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-white/90 transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-purple-500/50 hover:cursor-pointer" choose="none" send="none">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
                         </Button>
                         )}
                         <div className="pointer-events-auto flex items-center gap-3">
                           {demo ? (
                             <Link href={demo} target="_blank" rel="noreferrer" className="text-blue-400 hover:text-blue-300 transition-colors duration-300 inline-flex gap-1.5 cursor-pointer">
-                                <span>مشاهده سایت</span>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 rotate-[-90deg]"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+                                <span>{en.projects.card.viewSite}</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
                             </Link>
                           ) : null}
                           {repo ? (
                             <Link href={repo.href} target="_blank" rel="noreferrer" className="text-gray-300 hover:text-white transition-colors duration-300 inline-flex gap-1.5 cursor-pointer">
-                                <span>گیت‌هاب</span>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 rotate-[-90deg]"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+                                <span>{en.projects.card.github}</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
                             </Link>
                           ) : null}
                         </div>

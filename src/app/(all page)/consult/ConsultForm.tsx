@@ -1,14 +1,7 @@
 'use client';
 
 import React from 'react';
-
-const topicOptions = [
-  'انتخاب مسیر (کدنویسی یا وردپرس)',
-  'سایت شرکتی',
-  'فروشگاه اینترنتی',
-  'لندینگ و معرفی',
-  'نمیدونم، نیاز به راهنمایی دارم',
-];
+import { en } from '@/lib/i18n/en';
 
 const inputCls =
   'w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-4 text-sm text-gray-200 placeholder:text-gray-500 outline-none transition-all duration-300 focus:border-[#6366f1] focus:bg-white/[0.07] focus:ring-4 focus:ring-[#6366f1]/15';
@@ -16,12 +9,12 @@ const inputCls =
 function SelectField() {
   return (
     <label className="flex flex-col gap-2">
-      <span className="text-xs font-medium text-gray-400">موضوع مشاوره</span>
+      <span className="text-xs font-medium text-gray-400">{en.consult.form.topicLabel}</span>
       <span className="relative block">
-        <select name="topic" defaultValue={topicOptions[0]} className={`${inputCls} appearance-none pl-10 [&>option]:bg-slate-900`}>
-          {topicOptions.map((option) => (
-            <option key={option} value={option}>
-              {option}
+        <select name="topic" defaultValue={en.consult.form.topics[0].value} className={`${inputCls} appearance-none pr-10 [&>option]:bg-slate-900`}>
+          {en.consult.form.topics.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
             </option>
           ))}
         </select>
@@ -34,7 +27,7 @@ function SelectField() {
           strokeLinecap="round"
           strokeLinejoin="round"
           aria-hidden="true"
-          className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400"
+          className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400"
         >
           <path d="m6 9 6 6 6-6" />
         </svg>
@@ -59,7 +52,8 @@ export default function ConsultForm() {
     const email = String(formData.get('gmail') ?? '');
     const topic = String(formData.get('topic') ?? '');
     const messageRaw = String(formData.get('message') ?? '');
-    const message = `[درخواست مشاوره | موضوع: ${topic}]\n${messageRaw}`;
+    const topicLabel = en.consult.form.topics.find((item) => item.value === topic)?.label ?? topic;
+    const message = `${en.consult.form.messagePrefix(topicLabel)}\n${messageRaw}`;
 
     try {
       const res = await fetch('/api/sendEmail', {
@@ -73,10 +67,10 @@ export default function ConsultForm() {
         form.reset();
         window.scrollTo({ top: form.getBoundingClientRect().top + window.scrollY - 140, behavior: 'smooth' });
       } else {
-        alert(typeof result.error === 'string' ? result.error : 'خطا در ارسال پیام');
+        alert(typeof result.error === 'string' ? result.error : en.consult.form.error);
       }
     } catch {
-      alert('خطا در ارسال پیام');
+      alert(en.consult.form.error);
     } finally {
       setIsSubmitting(false);
     }
@@ -86,18 +80,18 @@ export default function ConsultForm() {
     <form onSubmit={handleSubmit} className="flex flex-col gap-5 py-6">
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <label className="flex flex-col gap-2">
-          <span className="text-xs font-medium text-gray-400">نام و نام خانوادگی</span>
-          <input name="name" placeholder="مثلاً سید میرشاهی" required className={inputCls} />
+          <span className="text-xs font-medium text-gray-400">{en.consult.form.nameLabel}</span>
+          <input name="name" placeholder={en.consult.form.namePlaceholder} required className={inputCls} />
         </label>
         <label className="flex flex-col gap-2">
-          <span className="text-xs font-medium text-gray-400">ایمیل شما</span>
+          <span className="text-xs font-medium text-gray-400">{en.consult.form.emailLabel}</span>
           <input
             name="gmail"
             type="email"
-            placeholder="you@example.com"
+            placeholder={en.forms.emailPlaceholder}
             required
             dir="ltr"
-            className={`${inputCls} english-font text-left`}
+            className={`${inputCls} text-left`}
           />
         </label>
       </div>
@@ -105,11 +99,11 @@ export default function ConsultForm() {
       <SelectField />
 
       <label className="flex flex-col gap-2">
-        <span className="text-xs font-medium text-gray-400">سوال یا توضیح شما</span>
+        <span className="text-xs font-medium text-gray-400">{en.consult.form.messageLabel}</span>
         <textarea
           rows={6}
           name="message"
-          placeholder="کمی درباره کسب‌وکارتان و سوالتان بنویسید..."
+          placeholder={en.consult.form.messagePlaceholder}
           required
           className={`${inputCls} resize-none leading-8`}
         />
@@ -118,7 +112,7 @@ export default function ConsultForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className={`relative w-full overflow-hidden rounded-2xl bg-gradient-to-l from-[#4f52c9] to-[#8644c5] py-4 text-base font-semibold text-white shadow-lg shadow-purple-500/25 transition-all duration-300 hover:scale-[1.01] hover:shadow-purple-500/40 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100 ${
+        className={`relative w-full overflow-hidden rounded-2xl bg-gradient-to-r from-[#4f52c9] to-[#8644c5] py-4 text-base font-semibold text-white shadow-lg shadow-purple-500/25 transition-all duration-300 hover:scale-[1.01] hover:shadow-purple-500/40 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100 ${
           isSubmitting ? 'cursor-wait' : 'cursor-pointer'
         }`}
       >
@@ -129,11 +123,11 @@ export default function ConsultForm() {
                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                 <path className="opacity-90" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v4a4 4 0 0 0-4 4H4z" />
               </svg>
-              در حال ارسال...
+              {en.consult.form.submitting}
             </>
           ) : (
             <>
-              درخواست مشاوره رایگان
+              {en.consult.form.submit}
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
@@ -143,7 +137,7 @@ export default function ConsultForm() {
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 aria-hidden="true"
-                className="h-4 w-4 rotate-180"
+                className="h-4 w-4"
               >
                 <path d="M5 12h14" />
                 <path d="m12 5 7 7-7 7" />
@@ -159,7 +153,7 @@ export default function ConsultForm() {
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-5 w-5">
               <path d="M20 6 9 17l-5-5" />
             </svg>
-            پیام شما رسید! به‌زودی برای هماهنگی مشاوره پیام می‌دهیم.
+            {en.consult.form.success}
           </span>
         )}
       </p>

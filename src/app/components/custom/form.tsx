@@ -2,16 +2,17 @@
 import React from 'react'
 import Button from '../ui/buttons'
 import Link from 'next/link'
+import { en } from '@/lib/i18n/en'
 
 function FormTtl() {
     return (
         <div className='flex flex-col gap-1'>
-            <h4 className="flex justify-between font-bold text-xl sm:text-2xl lg:text-3xl bg-gradient-to-l from-[#6366f1] to-[#a855f7] bg-clip-text text-transparent">
-                <span>پیام بفرست</span>
+            <h4 className="flex justify-between font-bold text-xl sm:text-2xl lg:text-3xl bg-gradient-to-r from-[#6366f1] to-[#a855f7] bg-clip-text text-transparent">
+                <span>{en.forms.title}</span>
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-share2 lucide-share-2 w-10 h-10 text-[#6366f1] opacity-50"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line></svg>
             </h4>
             <p className="w-full text-sm text-gray-400 font-small md:text-md lg:text-lg">
-                قول نمی‌دیم سریع‌ترین باشیم، ولی جواب می‌دیم حتما! :)
+                {en.forms.subtitle}
             </p>
         </div>
     )
@@ -27,7 +28,7 @@ function Form({children}:propsForm) {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (isSubmitting) return; // جلوگیری از چندبار submit
+    if (isSubmitting) return; // guard against double submits
 
     setIsSubmitting(true);
 
@@ -47,15 +48,15 @@ function Form({children}:propsForm) {
 
       const result = await res.json();
       if (result.success) {
-        alert('پیام شما ارسال شد!');
+        alert(en.forms.success);
       } else {
         const errorMsg = typeof result.error === 'string' ? result.error : JSON.stringify(result.error);
-        alert(errorMsg || 'خطا در ارسال پیام');
+        alert(errorMsg || en.forms.error);
       }
     } catch (err) {
-      alert('خطا در ارسال پیام');
+      alert(en.forms.error);
     } finally {
-      setIsSubmitting(false); // دوباره فعال می‌کنیم
+      setIsSubmitting(false);
     }
   }
 
@@ -82,11 +83,11 @@ type propsInput= {
 function FormInput({children, id, placeHolder, type, textarea}:propsInput) {
   return (
     <div className='relative w-full duration-300 rounded-2xl group transation-all'>
-        <label className='absolute right-3 top-7 translate-y-[-50%] text-sm font-semibold text-gray-300 transation-all duration-300' htmlFor={id}>{children}</label>
+        <label className='absolute left-3 top-7 translate-y-[-50%] text-sm font-semibold text-gray-300 transation-all duration-300' htmlFor={id}>{children}</label>
         {textarea?
-        <textarea rows={5} className='w-full bg-white/10 pr-12 px-3 py-4 resize-none border border-white/10 rounded-2xl text-gray-300 focus:border-[#6366f1] h-full outline-none fous:text-white transation-all duration-300' name={id} placeholder={placeHolder} id={id}></textarea>
+        <textarea rows={5} className='w-full bg-white/10 pl-12 px-3 py-4 resize-none border border-white/10 rounded-2xl text-gray-300 focus:border-[#6366f1] h-full outline-none fous:text-white transation-all duration-300' name={id} placeholder={placeHolder} id={id}></textarea>
         :
-        <input className='w-full bg-white/10 pr-12 px-3 py-4 border border-white/10 rounded-2xl text-gray-300 focus:border-[#6366f1] focus:outline-none fous:text-white transation-all duration-300' name={id} placeholder={placeHolder} id={id} type={type ?? "text"} />
+        <input className='w-full bg-white/10 pl-12 px-3 py-4 border border-white/10 rounded-2xl text-gray-300 focus:border-[#6366f1] focus:outline-none fous:text-white transation-all duration-300' name={id} placeholder={placeHolder} id={id} type={type ?? "text"} />
         }
     </div>
   )
@@ -105,7 +106,7 @@ function FormSubmit({ disabled }: FormSubmitProps) {
       choose='none'
       send='none'
     >
-      ارسال پیام
+      {disabled ? en.forms.sending : en.forms.submit}
     </Button>
   )
 }
@@ -117,7 +118,7 @@ const TelegramIcon = ({className}: {className?: string}) => (
 /** Prominent Telegram contact strip: the fastest way to reach us. */
 export function TelegramBanner() {
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-[#229ED9]/30 bg-gradient-to-l from-[#229ED9]/10 via-[#229ED9]/5 to-transparent p-4 md:p-5">
+    <div className="relative overflow-hidden rounded-2xl border border-[#229ED9]/30 bg-gradient-to-r from-[#229ED9]/10 via-[#229ED9]/5 to-transparent p-4 md:p-5">
       <div aria-hidden="true" className="pointer-events-none absolute -top-10 left-8 h-28 w-28 rounded-full bg-[#229ED9]/15 blur-2xl" />
       <div className="relative flex flex-col gap-3">
         <div className="flex items-center gap-2.5">
@@ -125,8 +126,8 @@ export function TelegramBanner() {
             <TelegramIcon className="h-5 w-5" />
           </span>
           <div className="min-w-0">
-            <p className="font-bold text-white">سریع‌ترین راه ارتباطی: تلگرام</p>
-            <p className="text-xs text-gray-400">با یک کلیک مستقیم به دایرکت پیام بدهید</p>
+            <p className="font-bold text-white">{en.forms.telegramTitle}</p>
+            <p className="text-xs text-gray-400">{en.forms.telegramDescription}</p>
           </div>
         </div>
         <div className="flex flex-col gap-2.5 sm:flex-row">
@@ -138,8 +139,8 @@ export function TelegramBanner() {
           >
             <TelegramIcon className="h-6 w-6 shrink-0 text-[#229ED9]" />
             <span className="flex min-w-0 flex-col">
-              <span className="text-sm font-semibold text-white">پیام به @smy_shadow</span>
-              <span dir="ltr" className="english-font text-[11px] text-gray-400">t.me/smy_shadow</span>
+              <span className="text-sm font-semibold text-white">{en.forms.telegramTo('@smy_shadow')}</span>
+              <span dir="ltr" className="text-[11px] text-gray-400">t.me/smy_shadow</span>
             </span>
           </Link>
           <Link
@@ -150,8 +151,8 @@ export function TelegramBanner() {
           >
             <TelegramIcon className="h-6 w-6 shrink-0 text-[#229ED9]" />
             <span className="flex min-w-0 flex-col">
-              <span className="text-sm font-semibold text-white">پیام به @itsnobdy</span>
-              <span dir="ltr" className="english-font text-[11px] text-gray-400">t.me/itsnobdy</span>
+              <span className="text-sm font-semibold text-white">{en.forms.telegramTo('@itsnobdy')}</span>
+              <span dir="ltr" className="text-[11px] text-gray-400">t.me/itsnobdy</span>
             </span>
           </Link>
         </div>
@@ -166,16 +167,16 @@ function FormContact(){
         <div className="flex flex-col gap-4 px-3 py-6 md:px-8 bg-white/5 rounded-2xl">
           <div className="flex items-center gap-4">
             <hr className='w-8 h-1 my-4 text-indigo-500 bg-indigo-500 rounded-full' />
-            <span className="text-white text-md md:text-lg lg:text-xl">در ارتباط باشید</span>
+            <span className="text-white text-md md:text-lg lg:text-xl">{en.forms.contactTitle}</span>
           </div>
           <div className="flex flex-col gap-3">
-            <Contact name='گیت‌هاب' desc='github.com/smystm' color='#ffffff12' href='https://github.com/smystm'>
+            <Contact name={en.a11y.github} desc='github.com/smystm' color='#ffffff12' href='https://github.com/smystm'>
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6 text-white transition-all duration-500 group-hover:scale-105"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
             </Contact>
-            <Contact name='تلگرام' desc='@smy_shadow' color='#229ED91A' href='https://t.me/smy_shadow'>
+            <Contact name={en.forms.telegramLabel} desc='@smy_shadow' color='#229ED91A' href='https://t.me/smy_shadow'>
               <TelegramIcon className="w-6 h-6 text-[#229ED9] transition-all duration-500 group-hover:scale-105" />
             </Contact>
-            <Contact name='تلگرام' desc='@itsnobdy' color='#229ED91A' href='https://t.me/itsnobdy'>
+            <Contact name={en.forms.telegramLabel} desc='@itsnobdy' color='#229ED91A' href='https://t.me/itsnobdy'>
               <TelegramIcon className="w-6 h-6 text-[#229ED9] transition-all duration-500 group-hover:scale-105" />
             </Contact>
           </div>
@@ -199,7 +200,7 @@ function Contact({children, name, desc, color, href}:propsContact) {
        </div>
        <div className="flex flex-col justify-center text-gray-300">
          <p className='m-0 font-semibold text-white text-md'>{name}</p>
-         <span dir='ltr' className='m-0 text-sm font-medium text-gray-400 text-right'>{desc}</span>
+         <span dir='ltr' className='m-0 text-sm font-medium text-gray-400'>{desc}</span>
       </div>
     </Link>
   )

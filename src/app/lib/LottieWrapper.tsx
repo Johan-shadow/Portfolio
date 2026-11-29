@@ -2,6 +2,7 @@
 
 import dynamic from 'next/dynamic'
 import { useEffect, useRef, useState } from 'react'
+import { en } from '@/lib/i18n/en'
 
 const LottieAnimation = dynamic(
   () => import('./LottieAnimation').then((mod) => mod.RocketProg),
@@ -14,7 +15,7 @@ const LottieAnimation = dynamic(
 function LottiePlaceholder() {
   return (
     <div className="flex h-[240px] w-full items-center justify-center text-sm text-gray-400 md:h-[320px]">
-      در حال آماده‌سازی تصویر...
+      {en.common.loadingAnimation}
     </div>
   );
 }
