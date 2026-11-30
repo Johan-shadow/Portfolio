@@ -56,6 +56,39 @@ export default function OrderSite() {
       <Section className="max-w-[1440px] py-16 md:py-24" id="order">
         <div className="w-full flex flex-col gap-15 lg:gap-24">
 
+          {/* ── Start here: order form + contact panel ─────────────────────── */}
+          <section id="order-form" className="grid scroll-mt-24 grid-cols-1 gap-6 lg:grid-cols-[1.55fr_1fr]" data-aos="fade-up">
+            <div className="relative h-full rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur-xl md:p-8">
+              <div className="mb-1 flex flex-col gap-1">
+                <h1 className="bg-gradient-to-r from-[#6366f1] to-[#a855f7] bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">
+                  {en.order.form.title}
+                </h1>
+                <p className="text-sm text-gray-400">{en.order.form.subtitle}</p>
+              </div>
+              <OrderForm />
+            </div>
+
+            <aside className="flex h-full flex-col gap-6 rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur-xl md:p-8" data-aos="fade-up">
+              <FormTtl />
+              <div className="flex flex-col gap-3 text-sm text-gray-400">
+                <p className="flex items-start gap-2.5 leading-7">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-1.5 h-4 w-4 shrink-0 text-[#a78bfa]" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
+                  {en.order.form.privacy[0]}
+                </p>
+                <p className="flex items-start gap-2.5 leading-7">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-1.5 h-4 w-4 shrink-0 text-[#a78bfa]" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                  {en.order.form.privacy[1]}
+                </p>
+                <p className="flex items-start gap-2.5 leading-7">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-1.5 h-4 w-4 shrink-0 text-[#a78bfa]" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" /></svg>
+                  {en.order.form.privacy[2]}
+                </p>
+              </div>
+              <hr className="mt-auto border-white/10" />
+              <FormContact />
+            </aside>
+          </section>
+
           {/* ── Hero: copy left, package cards right ──────────────────────── */}
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-12">
             <div className="flex flex-col gap-6" data-aos="fade-up">
@@ -67,7 +100,7 @@ export default function OrderSite() {
                 isBgradient={true}
               />
               </div>
-              <Title topTtl={en.order.hero.titleTop} subTtl={en.order.hero.titleSub} />
+              <Title as="h2" topTtl={en.order.hero.titleTop} subTtl={en.order.hero.titleSub} />
               <p className="text-sm leading-9 text-gray-300 md:text-base lg:text-lg">
                 {en.order.hero.body}
               </p>
@@ -330,39 +363,6 @@ export default function OrderSite() {
                 </div>
               </div>
             </div>
-          </section>
-
-          {/* ── Order form + contact panel ─────────────────────────────────── */}
-          <section id="order-form" className="grid scroll-mt-24 grid-cols-1 gap-6 lg:grid-cols-[1.55fr_1fr]" data-aos="fade-up">
-            <div className="relative h-full rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur-xl md:p-8" data-aos="zoom-in">
-              <div className="mb-1 flex flex-col gap-1">
-                <h3 className="bg-gradient-to-r from-[#6366f1] to-[#a855f7] bg-clip-text text-xl font-bold text-transparent sm:text-2xl">
-                  {en.order.form.title}
-                </h3>
-                <p className="text-sm text-gray-400">{en.order.form.subtitle}</p>
-              </div>
-              <OrderForm />
-            </div>
-
-            <aside className="flex h-full flex-col gap-6 rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur-xl md:p-8" data-aos="fade-up">
-              <FormTtl />
-              <div className="flex flex-col gap-3 text-sm text-gray-400">
-                <p className="flex items-start gap-2.5 leading-7">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-1.5 h-4 w-4 shrink-0 text-[#a78bfa]" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
-                  {en.order.form.privacy[0]}
-                </p>
-                <p className="flex items-start gap-2.5 leading-7">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-1.5 h-4 w-4 shrink-0 text-[#a78bfa]" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-                  {en.order.form.privacy[1]}
-                </p>
-                <p className="flex items-start gap-2.5 leading-7">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-1.5 h-4 w-4 shrink-0 text-[#a78bfa]" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" /></svg>
-                  {en.order.form.privacy[2]}
-                </p>
-              </div>
-              <hr className="mt-auto border-white/10" />
-              <FormContact />
-            </aside>
           </section>
 
         </div>

@@ -279,6 +279,23 @@ html.light .hover\:text-blue-300:hover {
 html.light .text-amber-400 {
   color: #b45309;
 }
+
+/* Project gallery unavailable notice */
+html.light .gallery-empty {
+  border-color: rgb(217 119 6 / 0.28);
+  background-color: rgb(245 158 11 / 0.08);
+}
+html.light .gallery-empty-icon {
+  border-color: rgb(217 119 6 / 0.22);
+  background-color: rgb(245 158 11 / 0.12);
+  color: #b45309;
+}
+html.light .gallery-empty-title {
+  color: #92400e;
+}
+html.light .gallery-empty-copy {
+  color: #78350f;
+}
 html.light .text-\[\#e2d3fd\] {
   color: #6d28d9;
 }

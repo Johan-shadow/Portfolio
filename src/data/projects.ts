@@ -26,6 +26,7 @@ export type ProjectItem = {
 type ProjectStructure = {
   slug: ProjectSlug;
   category: ProjectCategory;
+  cover?: string;
   demo?: string;
   repos?: { labelKey: RepoLabelKey; href: string }[];
 };
@@ -36,42 +37,30 @@ const structure: ProjectStructure[] = [
   {
     slug: 'biastore',
     category: 'ecommerce',
-    demo: 'https://biastore.ir',
-    repos: [
-      { labelKey: 'frontend', href: 'https://github.com/smystm/Shopify' },
-      { labelKey: 'backend', href: 'https://github.com/smystm/Shopify-Back' },
-    ],
   },
   {
     slug: 'biastore-admin',
     category: 'custom',
-    repos: [
-      { labelKey: 'frontend', href: 'https://github.com/smystm/Shopify' },
-      { labelKey: 'backend', href: 'https://github.com/smystm/Shopify-Back' },
-    ],
   },
   {
     slug: 'itsmify',
     category: 'custom',
-    demo: 'https://itsmify.vercel.app/',
-    repos: [{ labelKey: 'github', href: 'https://github.com/smystm/Itsmify' }],
   },
   {
     slug: 'developer-portfolio',
     category: 'custom',
-    demo: 'https://coder-jetcity.vercel.app/',
-    repos: [{ labelKey: 'github', href: 'https://github.com/smystm/portfolio' }],
+    cover: '/portfolio-assets/portfolio/Cover.png',
+    demo: 'https://gowebcity.vercel.app',
+    repos: [{ labelKey: 'github', href: 'https://github.com/Johan-shadow/Portfolio' }],
   },
   {
     slug: 'double-mountain',
     category: 'custom',
-    repos: [{ labelKey: 'github', href: 'https://github.com/smystm/double-mountain' }],
   },
   {
     slug: 'saulify',
     category: 'custom',
-    demo: 'https://saulify.vercel.app/',
-    repos: [{ labelKey: 'github', href: 'https://github.com/smystm/Saulify' }],
+    repos: [{ labelKey: 'github', href: 'https://github.com/Johan-shadow/Saulify' }],
   },
   {
     slug: 'pishgaman',
@@ -80,20 +69,14 @@ const structure: ProjectStructure[] = [
   {
     slug: 'custom-profile',
     category: 'custom',
-    demo: 'https://smystm.github.io/custom-profile/',
-    repos: [{ labelKey: 'github', href: 'https://github.com/smystm/custom-profile' }],
   },
   {
     slug: 'reference-theme',
     category: 'custom',
-    demo: 'https://smystm.github.io/ReferenceTheme/',
-    repos: [{ labelKey: 'github', href: 'https://github.com/smystm/ReferenceTheme' }],
   },
   {
     slug: 'carnial',
     category: 'custom',
-    demo: 'https://smystm.github.io/carnial/dashboard/main.html',
-    repos: [{ labelKey: 'github', href: 'https://github.com/smystm/carnial' }],
   },
 ];
 
@@ -102,7 +85,7 @@ export const projects: ProjectItem[] = structure.map((project) => {
 
   return {
     slug: project.slug,
-    src: cover(project.slug),
+    src: project.cover ?? cover(project.slug),
     category: project.category,
     demo: project.demo,
     repos: project.repos?.map((repo) => ({

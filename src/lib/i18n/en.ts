@@ -7,33 +7,33 @@ export type ProjectCategoryId = (typeof projectCategoryIds)[number];
 
 export const en = {
   meta: {
-    siteName: 'WebLab City',
-    titleTemplate: '%s | WebLab City',
-    siteTitle: 'WebLab City | Web Design & Development Team',
+    siteName: 'goweb City',
+    titleTemplate: '%s | goweb City',
+    siteTitle: 'goweb City | Web Design & Development Team',
     siteDescription:
       'We design and build fast, accessible websites with Next.js, React and WordPress — from the first idea to launch.',
     routes: {
       projects: {
-        title: 'Projects | WebLab City',
-        description: 'Websites, online stores and dashboards designed and built by WebLab City.',
+        title: 'Projects | goweb City',
+        description: 'Websites, online stores and dashboards designed and built by goweb City.',
       },
       order: {
-        title: 'Order a website | WebLab City',
+        title: 'Order a website | goweb City',
         description: 'Order a custom-coded or WordPress website. We are with you from idea to handover.',
       },
       consult: {
-        title: 'Free consultation | WebLab City',
+        title: 'Free consultation | goweb City',
         description: 'Free website consultation: custom code or WordPress, realistic budget and timeline.',
       },
       notFound: {
-        title: 'Page not found | WebLab City',
+        title: 'Page not found | goweb City',
         description: 'The page you are looking for does not exist.',
       },
     },
   },
 
   nav: {
-    brand: { name: 'WebLab City', tagline: 'Design & Development Team' },
+    brand: { name: 'goweb City', tagline: 'Design & Development Team' },
     links: {
       home: 'Home',
       about: 'About us',
@@ -75,7 +75,7 @@ export const en = {
       headlineAccent: 'Serious craft.',
       lede: 'Fast, accessible websites with a little personality — built to last longer than the launch.',
       body: [
-        'WebLab City is an independent web studio. We design and build modern sites and web apps — sometimes from a blank file, sometimes on top of a solid template.',
+        'goweb City is an independent web studio. We design and build modern sites and web apps — sometimes from a blank file, sometimes on top of a solid template.',
         'The goal is always the same: a clean result, an honest timeline and an interface that gets out of the way. We are a small team, so you talk to the people doing the work.',
       ],
       visual: {
@@ -87,8 +87,8 @@ export const en = {
         currentlyText: 'A custom dashboard for a growing service team.',
         note: 'Design → build → launch',
         preview: {
-          brand: 'WebLab City',
-          domain: 'weblab.city',
+          brand: 'goweb City',
+          domain: 'goweb.city',
           nav: ['Work', 'About'],
           headline: 'Built to feel',
           accent: 'effortless.',
@@ -168,7 +168,7 @@ export const en = {
         contactCta: 'Contact us',
         download: 'Download résumé',
         aboutMe: {
-          name: 'WebLab City',
+          name: 'goweb City',
           monogram: 'WC',
           fileType: 'PDF',
           focusLabel: 'Focus areas',
@@ -223,9 +223,9 @@ export const en = {
     ],
     telegramLabel: 'Telegram',
     githubLabel: 'GitHub',
-    copyright: '© 2025 WebLab City. All rights reserved.',
+    copyright: '© 2025 goweb City. All rights reserved.',
     builtWith: 'Built with',
-    builtBy: 'by WebLab City',
+    builtBy: 'by goweb City',
   },
 
   projects: {
@@ -267,6 +267,9 @@ export const en = {
       thumbAlt: (index: number, title: string) => `Image ${index} — ${title}`,
       viewThumb: (index: number) => `View image ${index}`,
       thumbTitle: (index: number) => `Image ${index}`,
+      unavailableTitle: 'Gallery unavailable',
+      unavailableBody:
+        'The images for this project were lost, removed, or cannot be displayed right now. The rest of the project details are still available.',
     },
     detail: {
       back: 'Back to projects',
@@ -279,8 +282,8 @@ export const en = {
       consult: 'Free consultation',
       previous: 'Previous project',
       next: 'Next project',
-      metadataTitle: (title: string) => `${title} | WebLab City`,
-      metadataFallbackTitle: 'Project not found | WebLab City',
+      metadataTitle: (title: string) => `${title} | goweb City`,
+      metadataFallbackTitle: 'Project not found | goweb City',
       metadataFallbackDescription: 'Project details',
     },
     repoLabels: {
@@ -891,7 +894,7 @@ export const en = {
     backToTop: 'Back to top',
     themeToLight: 'Switch to light theme',
     themeToDark: 'Switch to dark theme',
-    brandHome: 'WebLab City — home',
+    brandHome: 'goweb City — home',
     projectDetails: (title: string) => `View project details: ${title}`,
     viewImage: (index: number) => `View image ${index}`,
     previousImage: 'Previous image',

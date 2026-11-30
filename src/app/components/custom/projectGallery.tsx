@@ -36,7 +36,40 @@ export default function ProjectGallery({ images, projectTitle }: Props) {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [selected, setSelected] = useState(0);
 
-  if (images.length === 0) return null;
+  if (images.length === 0) {
+    return (
+      <div className="flex w-full flex-col gap-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 className="bg-gradient-to-r from-[#6366f1] to-[#a855f7] bg-clip-text text-2xl font-bold text-transparent md:text-3xl">
+            {en.projects.gallery.title}
+          </h2>
+        </div>
+        <div className="gallery-empty relative overflow-hidden rounded-3xl border border-amber-400/25 bg-amber-400/[0.06] p-6 md:p-8">
+          <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-300/60 to-transparent" />
+          <div className="flex items-start gap-4">
+            <span className="gallery-empty-icon flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-amber-300/20 bg-amber-300/10 text-amber-300">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-5 w-5">
+                <path d="m2 2 20 20" />
+                <path d="M10.41 10.41a2 2 0 1 1-2.83-2.83" />
+                <path d="M13.5 13.5 6 21" />
+                <path d="M18 12l3 3" />
+                <path d="M3.59 3.59A2 2 0 0 0 3 5v14a2 2 0 0 0 2 2h14" />
+                <path d="M21 15V5a2 2 0 0 0-2-2H9" />
+              </svg>
+            </span>
+            <div className="min-w-0">
+              <h3 className="gallery-empty-title text-sm font-semibold text-amber-100 md:text-base">
+                {en.projects.gallery.unavailableTitle}
+              </h3>
+              <p className="gallery-empty-copy mt-1.5 max-w-2xl text-sm leading-7 text-amber-100/75">
+                {en.projects.gallery.unavailableBody}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const activeImages = hasThemeFilters
     ? theme === 'dark'

@@ -108,11 +108,9 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
             </div>
           </section>
 
-          {gallery.length > 0 ? (
-            <div className="w-full" data-aos="fade-up">
-              <ProjectGallery images={gallery} projectTitle={project.title} />
-            </div>
-          ) : null}
+          <div className="w-full" data-aos="fade-up">
+            <ProjectGallery images={gallery} projectTitle={project.title} />
+          </div>
 
           <div className="flex justify-between items-center gap-4 pt-4 border-t border-white/10" data-aos="fade-up">
             {prev ? (
