@@ -613,3 +613,197 @@ html.light textarea::placeholder {
 .hmr-fix-probe-4{color:#0a40a4}
 .hmr-fix-probe-5{color:#0a50a5}
 .hmr-diag-1{color:#0f0f0f}
+/* ═══════════════════════════════════════════════════════════════════
+   INTRO / ABOUT
+   Dark canvas with a slow aurora, masked grid and a generated noise
+   layer. All decoration is pointer-events-none + aria-hidden.
+   ═══════════════════════════════════════════════════════════════════ */
+.intro-section {
+  background:
+    radial-gradient(110% 90% at 78% 0%, rgb(79 70 229 / 0.1), transparent 58%),
+    linear-gradient(180deg, #070b16 0%, #090f1c 55%, #070b16 100%);
+}
+
+.intro-aurora {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.intro-aurora-a {
+  top: -9rem;
+  right: -7rem;
+  width: 42rem;
+  height: 26rem;
+  background: radial-gradient(circle, rgb(99 102 241 / 0.3), transparent 66%);
+  animation: intro-drift 18s ease-in-out infinite alternate;
+}
+
+.intro-aurora-b {
+  bottom: -12rem;
+  left: 14%;
+  width: 30rem;
+  height: 22rem;
+  background: radial-gradient(circle, rgb(168 85 247 / 0.18), transparent 68%);
+  animation: intro-drift 22s ease-in-out -8s infinite alternate-reverse;
+}
+
+.intro-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgb(148 163 184 / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(148 163 184 / 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 78% 72% at 68% 36%, black 18%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 78% 72% at 68% 36%, black 18%, transparent 78%);
+  opacity: 0.7;
+}
+
+.intro-noise {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  mix-blend-mode: soft-light;
+}
+
+@keyframes intro-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-2.5rem, 1.5rem, 0) scale(1.08); }
+}
+
+/* ── About visual ──────────────────────────────────────────────── */
+.about-visual-halo {
+  background: radial-gradient(circle at 50% 40%, rgb(99 102 241 / 0.24), rgb(168 85 247 / 0.1) 45%, transparent 72%);
+  filter: blur(30px);
+}
+
+.about-orbit {
+  border: 1px dashed rgb(148 163 184 / 0.16);
+  transform: rotate(-5deg);
+}
+
+.about-visual-card {
+  --spot-x: 50%;
+  --spot-y: 50%;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  transform: perspective(1000px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition: transform 180ms ease-out, border-color 300ms ease;
+  will-change: transform;
+}
+
+.about-visual:hover .about-visual-card {
+  border-color: rgb(167 139 250 / 0.28);
+}
+
+.about-visual-spot {
+  background: radial-gradient(300px circle at var(--spot-x) var(--spot-y), rgb(139 92 246 / 0.15), transparent 72%);
+}
+
+.about-pulse {
+  box-shadow: 0 0 0 0 rgb(52 211 153 / 0.45);
+  animation: about-pulse 2.4s ease-out infinite;
+}
+
+@keyframes about-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(52 211 153 / 0.4); }
+  70% { box-shadow: 0 0 0 6px rgb(52 211 153 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(52 211 153 / 0); }
+}
+
+.about-float {
+  animation: about-float 7s ease-in-out infinite;
+}
+
+
+@keyframes about-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+/* ── Light mode ─────────────────────────────────────────────────── */
+html.light .intro-section {
+  background:
+    radial-gradient(110% 90% at 78% 0%, rgb(79 70 229 / 0.1), transparent 58%),
+    linear-gradient(180deg, #f8faff 0%, #eef2fb 55%, #f8faff 100%);
+}
+
+html.light .intro-aurora-a {
+  background: radial-gradient(circle, rgb(99 102 241 / 0.18), transparent 66%);
+  opacity: 0.8;
+}
+
+html.light .intro-aurora-b {
+  background: radial-gradient(circle, rgb(168 85 247 / 0.11), transparent 68%);
+  opacity: 0.8;
+}
+
+html.light .intro-grid {
+  background-image:
+    linear-gradient(to right, rgb(15 23 42 / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(15 23 42 / 0.08) 1px, transparent 1px);
+  opacity: 0.55;
+}
+
+html.light .intro-noise {
+  opacity: 0.025;
+}
+
+html.light .about-visual-halo {
+  background: radial-gradient(circle at 50% 40%, rgb(79 70 229 / 0.16), rgb(124 58 237 / 0.07) 45%, transparent 72%);
+}
+
+html.light .about-orbit {
+  border-color: rgb(15 23 42 / 0.14);
+}
+
+html.light .about-visual-spot {
+  background: radial-gradient(300px circle at var(--spot-x) var(--spot-y), rgb(79 70 229 / 0.1), transparent 72%);
+}
+
+html.light .about-preview {
+  background-color: #f8fafc;
+}
+
+/* Modal state colors need readable equivalents on light panels. */
+html.light .text-rose-300 { color: #be123c; }
+html.light .text-rose-200 { color: #9f1239; }
+html.light .bg-rose-400\/10 { background-color: #ffe4e6; }
+html.light .border-rose-400\/25 { border-color: #fda4af; }
+html.light .border-rose-400\/20 { border-color: #fecdd3; }
+html.light .bg-rose-400\/\[0\.06\] { background-color: #fff1f2; }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-aurora,
+  .about-pulse,
+  .about-float {
+    animation: none;
+  }
+
+  .about-visual-card {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ── Form feedback dialog ─────────────────────────────────────── */
+html.light .form-feedback-backdrop {
+  background-color: rgb(15 23 42 / 0.35);
+}
+html.light .form-feedback-panel {
+  background-color: #f8fafc;
+  border-color: var(--lm-border);
+  box-shadow: 0 28px 80px -24px rgb(15 23 42 / 0.28);
+}
+html.light .form-feedback-panel .text-rose-300 {
+  color: #be123c;
+}
+html.light .form-feedback-detail {
+  border-color: rgb(225 29 72 / 0.22);
+  background-color: rgb(225 29 72 / 0.06);
+  color: #9f1239;
+}

@@ -71,9 +71,31 @@ export const en = {
       telegramLabel: 'Telegram',
     },
     about: {
-      title: 'About us',
-      description:
-        'It all started with a dying laptop, cold tea and bitter coffee. We are a few developers who decided to team up and build websites for different businesses. Sometimes we write everything from scratch; sometimes we build on solid templates. What matters is a clean, useful result. We are early in our journey and have shipped a handful of projects — but the story does not end here. We are growing, learning and making each project more interesting than the last.',
+      headlineLead: 'Small team.',
+      headlineAccent: 'Serious craft.',
+      lede: 'Fast, accessible websites with a little personality — built to last longer than the launch.',
+      body: [
+        'WebLab City is an independent web studio. We design and build modern sites and web apps — sometimes from a blank file, sometimes on top of a solid template.',
+        'The goal is always the same: a clean result, an honest timeline and an interface that gets out of the way. We are a small team, so you talk to the people doing the work.',
+      ],
+      visual: {
+        status: 'Available for new projects',
+        monogram: 'WL',
+        stackLabel: 'Core stack',
+        stack: ['Next.js', 'React', 'TypeScript'],
+        currentlyTitle: 'Currently building',
+        currentlyText: 'A custom dashboard for a growing service team.',
+        note: 'Design → build → launch',
+        preview: {
+          brand: 'WebLab City',
+          domain: 'weblab.city',
+          nav: ['Work', 'About'],
+          headline: 'Built to feel',
+          accent: 'effortless.',
+          body: 'Design, code and launch — one small team.',
+          cta: 'Start a project',
+        },
+      },
       workCta: 'View our work',
       consultCta: 'Free consultation',
       stats: [
@@ -145,6 +167,21 @@ export const en = {
           'We are putting our résumés together. In the meantime, get in touch and ask us anything — or explore the projects we have already shipped.',
         contactCta: 'Contact us',
         download: 'Download résumé',
+        aboutMe: {
+          name: 'WebLab City',
+          monogram: 'WC',
+          fileType: 'PDF',
+          focusLabel: 'Focus areas',
+          role: 'Independent web studio',
+          bio: [
+            'We build fast, accessible websites and web apps with Next.js, React and TypeScript — from the first sketch to the final deploy.',
+            'We care about clean code, honest timelines and interfaces that feel effortless. When we are not shipping, we are probably breaking a layout on purpose to learn why it works.',
+          ],
+          focus: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'WordPress'],
+          status: 'Open to new projects',
+          githubCta: 'View our GitHub',
+          resumeNote: 'Résumés are being updated. Ask us for the latest PDF.',
+        },
       },
     },
     contact: {
@@ -188,7 +225,7 @@ export const en = {
     githubLabel: 'GitHub',
     copyright: '© 2025 WebLab City. All rights reserved.',
     builtWith: 'Built with',
-    builtBy: 'by smy_shadow',
+    builtBy: 'by WebLab City',
   },
 
   projects: {
@@ -593,7 +630,9 @@ export const en = {
       messagePlaceholder: 'Tell us about your business, the pages you need and anything else that matters…',
       submit: 'Place your order',
       submitting: 'Sending your order…',
+      successTitle: 'Order received',
       success: 'Your order is in. We will contact you shortly to review the details.',
+      errorTitle: 'Order not sent',
       error: 'Could not send your order. Please try again.',
       siteTypes: [
         { value: 'company', label: 'Corporate site' },
@@ -778,7 +817,9 @@ export const en = {
       messagePlaceholder: 'Tell us a little about your business and what you would like to discuss…',
       submit: 'Request a free consultation',
       submitting: 'Sending your request…',
+      successTitle: 'Request received',
       success: 'Your request is in. We will message you shortly to arrange the consultation.',
+      errorTitle: 'Request not sent',
       error: 'Could not send your request. Please try again.',
       topics: [
         { value: 'route', label: 'Choosing a route (custom code or WordPress)' },
@@ -806,8 +847,15 @@ export const en = {
     messagePlaceholder: 'Tell us a little about your project and your question…',
     submit: 'Send message',
     sending: 'Sending…',
+    successTitle: 'Message sent',
     success: 'Your message was sent.',
+    errorTitle: 'Message not sent',
     error: 'Could not send your message. Please try again.',
+    feedback: {
+      tryAgain: 'Try again',
+      done: 'Done',
+      close: 'Close',
+    },
     contactTitle: 'Stay in touch',
     telegramTitle: 'Fastest way to reach us: Telegram',
     telegramDescription: 'Tap to open a direct message',
@@ -853,6 +901,7 @@ export const en = {
     externalLink: 'Opens in a new tab',
     github: 'GitHub',
     telegram: 'Telegram',
+    close: 'Close',
   },
 
   notFound: 'Page not found — 404',

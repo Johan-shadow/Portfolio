@@ -3,6 +3,8 @@ import React from 'react'
 import Button from '../ui/buttons'
 import Link from 'next/link'
 import { en } from '@/lib/i18n/en'
+import { social } from '@/lib/social'
+import FormFeedback, { type FormFeedbackState } from './formFeedback'
 
 function FormTtl() {
     return (
@@ -24,6 +26,8 @@ type propsForm= {
 
 function Form({children}:propsForm) {
   const [isSubmitting, setIsSubmitting] = React.useState(false);
+  const [feedback, setFeedback] = React.useState<FormFeedbackState>(null);
+  const formRef = React.useRef<HTMLFormElement>(null);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -31,8 +35,8 @@ function Form({children}:propsForm) {
     if (isSubmitting) return; // guard against double submits
 
     setIsSubmitting(true);
-
-    const formData = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const formData = new FormData(form);
     const data = {
       name: formData.get('name'),
       email: formData.get('gmail'),
@@ -46,29 +50,52 @@ function Form({children}:propsForm) {
         body: JSON.stringify(data),
       });
 
-      const result = await res.json();
-      if (result.success) {
-        alert(en.forms.success);
+      const result = await res.json().catch(() => null);
+      if (res.ok && result?.success) {
+        form.reset();
+        setFeedback({
+          kind: 'success',
+          title: en.forms.successTitle,
+          message: en.forms.success,
+        });
       } else {
-        const errorMsg = typeof result.error === 'string' ? result.error : JSON.stringify(result.error);
-        alert(errorMsg || en.forms.error);
+        setFeedback({
+          kind: 'error',
+          title: en.forms.errorTitle,
+          message: en.forms.error,
+          detail: typeof result?.error === 'string' ? result.error : undefined,
+        });
       }
-    } catch (err) {
-      alert(en.forms.error);
+    } catch {
+      setFeedback({
+        kind: 'error',
+        title: en.forms.errorTitle,
+        message: en.forms.error,
+      });
     } finally {
       setIsSubmitting(false);
     }
   }
 
   return (
-    <form className='flex flex-col gap-4 py-6' onSubmit={handleSubmit}>
-      {React.Children.map(children, child => {
-        if (React.isValidElement<FormSubmitProps>(child) && child.type === FormSubmit) {
-          return React.cloneElement(child, { disabled: isSubmitting });
-        }
-        return child;
-      })}
-    </form>
+    <>
+      <form ref={formRef} className='flex flex-col gap-4 py-6' onSubmit={handleSubmit}>
+        {React.Children.map(children, child => {
+          if (React.isValidElement<FormSubmitProps>(child) && child.type === FormSubmit) {
+            return React.cloneElement(child, { disabled: isSubmitting });
+          }
+          return child;
+        })}
+      </form>
+      <FormFeedback
+        feedback={feedback}
+        onClose={() => setFeedback(null)}
+        onRetry={() => {
+          setFeedback(null);
+          formRef.current?.requestSubmit();
+        }}
+      />
+    </>
   )
 }
 
@@ -117,6 +144,8 @@ const TelegramIcon = ({className}: {className?: string}) => (
 
 /** Prominent Telegram contact strip: the fastest way to reach us. */
 export function TelegramBanner() {
+  if (social.telegramContacts.length === 0) return null;
+
   return (
     <div className="relative overflow-hidden rounded-2xl border border-[#229ED9]/30 bg-gradient-to-r from-[#229ED9]/10 via-[#229ED9]/5 to-transparent p-4 md:p-5">
       <div aria-hidden="true" className="pointer-events-none absolute -top-10 left-8 h-28 w-28 rounded-full bg-[#229ED9]/15 blur-2xl" />
@@ -131,30 +160,21 @@ export function TelegramBanner() {
           </div>
         </div>
         <div className="flex flex-col gap-2.5 sm:flex-row">
-          <Link
-            href="https://t.me/smy_shadow"
-            target="_blank"
-            rel="noreferrer"
-            className="group flex flex-1 items-center gap-3 rounded-xl border border-[#229ED9]/40 bg-[#229ED9]/15 px-4 py-3 transition-all duration-300 hover:scale-[1.02] hover:bg-[#229ED9]/25 active:scale-[0.98]"
-          >
-            <TelegramIcon className="h-6 w-6 shrink-0 text-[#229ED9]" />
-            <span className="flex min-w-0 flex-col">
-              <span className="text-sm font-semibold text-white">{en.forms.telegramTo('@smy_shadow')}</span>
-              <span dir="ltr" className="text-[11px] text-gray-400">t.me/smy_shadow</span>
-            </span>
-          </Link>
-          <Link
-            href="https://t.me/itsnobdy"
-            target="_blank"
-            rel="noreferrer"
-            className="group flex flex-1 items-center gap-3 rounded-xl border border-[#229ED9]/40 bg-[#229ED9]/15 px-4 py-3 transition-all duration-300 hover:scale-[1.02] hover:bg-[#229ED9]/25 active:scale-[0.98]"
-          >
-            <TelegramIcon className="h-6 w-6 shrink-0 text-[#229ED9]" />
-            <span className="flex min-w-0 flex-col">
-              <span className="text-sm font-semibold text-white">{en.forms.telegramTo('@itsnobdy')}</span>
-              <span dir="ltr" className="text-[11px] text-gray-400">t.me/itsnobdy</span>
-            </span>
-          </Link>
+          {social.telegramContacts.map((contact) => (
+            <Link
+              key={contact.url}
+              href={contact.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-1 items-center gap-3 rounded-xl border border-[#229ED9]/40 bg-[#229ED9]/15 px-4 py-3 transition-all duration-300 hover:scale-[1.02] hover:bg-[#229ED9]/25 active:scale-[0.98]"
+            >
+              <TelegramIcon className="h-6 w-6 shrink-0 text-[#229ED9]" />
+              <span className="flex min-w-0 flex-col">
+                <span className="text-sm font-semibold text-white">{en.forms.telegramTo(contact.handle || en.forms.telegramLabel)}</span>
+                <span dir="ltr" className="text-[11px] text-gray-400">{contact.url.replace(/^https?:\/\//, '')}</span>
+              </span>
+            </Link>
+          ))}
         </div>
       </div>
     </div>
@@ -163,6 +183,8 @@ export function TelegramBanner() {
 
 
 function FormContact(){
+    if (!social.githubUrl && social.telegramContacts.length === 0) return null;
+
     return (
         <div className="flex flex-col gap-4 px-3 py-6 md:px-8 bg-white/5 rounded-2xl">
           <div className="flex items-center gap-4">
@@ -170,15 +192,16 @@ function FormContact(){
             <span className="text-white text-md md:text-lg lg:text-xl">{en.forms.contactTitle}</span>
           </div>
           <div className="flex flex-col gap-3">
-            <Contact name={en.a11y.github} desc='github.com/smystm' color='#ffffff12' href='https://github.com/smystm'>
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6 text-white transition-all duration-500 group-hover:scale-105"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
-            </Contact>
-            <Contact name={en.forms.telegramLabel} desc='@smy_shadow' color='#229ED91A' href='https://t.me/smy_shadow'>
-              <TelegramIcon className="w-6 h-6 text-[#229ED9] transition-all duration-500 group-hover:scale-105" />
-            </Contact>
-            <Contact name={en.forms.telegramLabel} desc='@itsnobdy' color='#229ED91A' href='https://t.me/itsnobdy'>
-              <TelegramIcon className="w-6 h-6 text-[#229ED9] transition-all duration-500 group-hover:scale-105" />
-            </Contact>
+            {social.githubUrl && (
+              <Contact name={en.a11y.github} desc={social.githubUsername ? `github.com/${social.githubUsername}` : 'github.com'} color='#ffffff12' href={social.githubUrl}>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6 text-white transition-all duration-500 group-hover:scale-105"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+              </Contact>
+            )}
+            {social.telegramContacts.map((contact) => (
+              <Contact key={contact.url} name={en.forms.telegramLabel} desc={contact.handle || contact.url.replace(/^https?:\/\//, '')} color='#229ED91A' href={contact.url}>
+                <TelegramIcon className="w-6 h-6 text-[#229ED9] transition-all duration-500 group-hover:scale-105" />
+              </Contact>
+            ))}
           </div>
         </div>
     )
@@ -189,12 +212,12 @@ type propsContact= {
   name: string
   desc: string
   color: string
-  href?: string
+  href: string
 }
 
 function Contact({children, name, desc, color, href}:propsContact) {
   return (
-    <Link href={href ?? "#"} target={href ? "_blank" : undefined} rel={href ? "noreferrer" : undefined} className="relative flex gap-4 px-3 py-3 transition-all duration-300 border rounded-lg group bg-white/5 hover:bg-white/10 border-white/10 hover:cursor-pointer">
+    <Link href={href} target="_blank" rel="noopener noreferrer" className="relative flex gap-4 px-3 py-3 transition-all duration-300 border rounded-lg group bg-white/5 hover:bg-white/10 border-white/10 hover:cursor-pointer">
       <div className="flex items-center vertical-middle p-2 inset-0 rounded-md transition-all duration-500 hover:scale-110" style={{ backgroundColor: color }}>
         {children}
        </div>

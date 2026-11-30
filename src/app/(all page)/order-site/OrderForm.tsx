@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { en } from '@/lib/i18n/en';
+import FormFeedback, { type FormFeedbackState } from '@/app/components/custom/formFeedback';
 
 const inputCls =
   'w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-4 text-sm text-gray-200 placeholder:text-gray-500 outline-none transition-all duration-300 focus:border-[#6366f1] focus:bg-white/[0.07] focus:ring-4 focus:ring-[#6366f1]/15';
@@ -48,13 +49,13 @@ function SelectField({
 
 export default function OrderForm() {
   const [isSubmitting, setIsSubmitting] = React.useState(false);
-  const [done, setDone] = React.useState(false);
+  const [feedback, setFeedback] = React.useState<FormFeedbackState>(null);
+  const formRef = React.useRef<HTMLFormElement>(null);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (isSubmitting) return;
     setIsSubmitting(true);
-    setDone(false);
 
     const form = e.currentTarget;
     const formData = new FormData(form);
@@ -76,23 +77,36 @@ export default function OrderForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, message: details }),
       });
-      const result = await res.json();
-      if (result.success) {
-        setDone(true);
+      const result = await res.json().catch(() => null);
+      if (res.ok && result?.success) {
         form.reset();
-        window.scrollTo({ top: form.getBoundingClientRect().top + window.scrollY - 140, behavior: 'smooth' });
+        setFeedback({
+          kind: 'success',
+          title: en.order.form.successTitle,
+          message: en.order.form.success,
+        });
       } else {
-        alert(typeof result.error === 'string' ? result.error : en.order.form.error);
+        setFeedback({
+          kind: 'error',
+          title: en.order.form.errorTitle,
+          message: en.order.form.error,
+          detail: typeof result?.error === 'string' ? result.error : undefined,
+        });
       }
     } catch {
-      alert(en.order.form.error);
+      setFeedback({
+        kind: 'error',
+        title: en.order.form.errorTitle,
+        message: en.order.form.error,
+      });
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-5 py-6">
+    <>
+    <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-5 py-6">
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <label className="flex flex-col gap-2">
           <span className="text-xs font-medium text-gray-400">{en.order.form.nameLabel}</span>
@@ -175,16 +189,15 @@ export default function OrderForm() {
         </span>
       </button>
 
-      <p aria-live="polite">
-        {done && (
-          <span className="flex items-center justify-center gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/10 py-3 text-center text-sm text-emerald-300">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-5 w-5">
-              <path d="M20 6 9 17l-5-5" />
-            </svg>
-            {en.order.form.success}
-          </span>
-        )}
-      </p>
     </form>
+    <FormFeedback
+      feedback={feedback}
+      onClose={() => setFeedback(null)}
+      onRetry={() => {
+        setFeedback(null);
+        formRef.current?.requestSubmit();
+      }}
+    />
+    </>
   );
 }

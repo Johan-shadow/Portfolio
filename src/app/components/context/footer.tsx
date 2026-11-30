@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import BackToTop from './BackToTop'
 import { en } from '@/lib/i18n/en'
+import { social } from '@/lib/social'
 
 const quickLinks = [
   { label: en.footer.quickLinks[0], href: '/#home' },
@@ -24,11 +25,6 @@ const technologies = [
   { label: 'Node.js', src: '/svgs/nodejs.svg' },
   { label: 'PostgreSQL', src: '/svgs/postgresql.png' },
   { label: 'Docker', src: '/svgs/docker.svg' },
-]
-
-const telegramLinks = [
-  { label: en.footer.telegramLabel, handle: '@smy_shadow', href: 'https://t.me/smy_shadow' },
-  { label: en.footer.telegramLabel, handle: '@itsnobdy', href: 'https://t.me/itsnobdy' },
 ]
 
 function TelegramIcon({ className }: { className?: string }) {
@@ -114,15 +110,17 @@ export default function Footer() {
             </h2>
             <p className="mt-2 text-sm leading-7 text-gray-400">{en.footer.cta.description}</p>
             <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <a
-                href="https://t.me/smy_shadow"
-                target="_blank"
-                rel="noreferrer"
-                className="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#4f52c9] to-[#8644c5] px-5 py-3 text-sm font-medium text-white shadow-lg shadow-purple-500/25 transition-all duration-300 hover:scale-105 hover:shadow-purple-500/40 active:scale-95"
-              >
-                <TelegramIcon className="h-4 w-4" />
-                {en.footer.cta.telegram}
-              </a>
+              {social.telegram && (
+                <a
+                  href={social.telegram.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#4f52c9] to-[#8644c5] px-5 py-3 text-sm font-medium text-white shadow-lg shadow-purple-500/25 transition-all duration-300 hover:scale-105 hover:shadow-purple-500/40 active:scale-95"
+                >
+                  <TelegramIcon className="h-4 w-4" />
+                  {en.footer.cta.telegram}
+                </a>
+              )}
               <Link
                 href="/order-site"
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-5 py-3 text-sm text-gray-200 transition-all duration-300 hover:bg-white/10 hover:text-white"
@@ -157,14 +155,20 @@ export default function Footer() {
               {en.footer.status}
             </div>
 
-            <div className="mt-5 flex items-center gap-2">
-              <a href="https://t.me/smy_shadow" target="_blank" rel="noreferrer" aria-label={`${en.a11y.telegram} @smy_shadow`} title={`${en.a11y.telegram} @smy_shadow`} className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-gray-400 transition-all duration-300 hover:border-[#229ED9]/40 hover:bg-[#229ED9]/15 hover:text-[#229ED9]">
-                <TelegramIcon className="h-4 w-4" />
-              </a>
-              <a href="https://github.com/smystm" target="_blank" rel="noreferrer" aria-label={`${en.a11y.github} smystm`} title={`${en.a11y.github} smystm`} className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-gray-400 transition-all duration-300 hover:border-white/25 hover:bg-white/10 hover:text-white">
-                <GithubIcon className="h-4 w-4" />
-              </a>
-            </div>
+            {(social.telegram || social.githubUrl) && (
+              <div className="mt-5 flex items-center gap-2">
+                {social.telegram && (
+                  <a href={social.telegram.url} target="_blank" rel="noopener noreferrer" aria-label={`${en.a11y.telegram} ${social.telegram.handle}`} title={`${en.a11y.telegram} ${social.telegram.handle}`} className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-gray-400 transition-all duration-300 hover:border-[#229ED9]/40 hover:bg-[#229ED9]/15 hover:text-[#229ED9]">
+                    <TelegramIcon className="h-4 w-4" />
+                  </a>
+                )}
+                {social.githubUrl && (
+                  <a href={social.githubUrl} target="_blank" rel="noopener noreferrer" aria-label={`${en.a11y.github} ${social.githubUsername}`} title={`${en.a11y.github} ${social.githubUsername}`} className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-gray-400 transition-all duration-300 hover:border-white/25 hover:bg-white/10 hover:text-white">
+                    <GithubIcon className="h-4 w-4" />
+                  </a>
+                )}
+              </div>
+            )}
           </div>
 
           <NavColumn label={en.footer.columns.quickLinks} title={en.footer.columns.quickLinks} items={quickLinks} />
@@ -184,35 +188,39 @@ export default function Footer() {
           </div>
 
           {/* Contact */}
-          <div>
-            <ColumnTitle>{en.footer.columns.contact}</ColumnTitle>
-            <ul className="mt-4 flex flex-col gap-2">
-              {telegramLinks.map((link) => (
-                <li key={link.href}>
-                  <a href={link.href} target="_blank" rel="noreferrer" className="group flex items-center gap-2.5 rounded-xl border border-white/5 bg-white/[0.03] px-3 py-2 transition-all duration-300 hover:border-[#229ED9]/30 hover:bg-[#229ED9]/10">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#229ED9]/15 text-[#229ED9]">
-                      <TelegramIcon className="h-4 w-4" />
-                    </span>
-                    <span className="flex min-w-0 flex-col">
-                      <span className="text-[11px] font-medium text-gray-300">{link.label}</span>
-                      <span dir="ltr" className="text-[11px] text-gray-500 transition-colors group-hover:text-gray-300">{link.handle}</span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-              <li>
-                <a href="https://github.com/smystm" target="_blank" rel="noreferrer" className="group flex items-center gap-2.5 rounded-xl border border-white/5 bg-white/[0.03] px-3 py-2 transition-all duration-300 hover:border-white/20 hover:bg-white/[0.07]">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/10 text-white">
-                    <GithubIcon className="h-4 w-4" />
-                  </span>
-                  <span className="flex min-w-0 flex-col">
-                    <span className="text-[11px] font-medium text-gray-300">{en.footer.githubLabel}</span>
-                    <span dir="ltr" className="text-[11px] text-gray-500 transition-colors group-hover:text-gray-300">github.com/smystm</span>
-                  </span>
-                </a>
-              </li>
-            </ul>
-          </div>
+          {(social.telegramContacts.length > 0 || social.githubUrl) && (
+            <div>
+              <ColumnTitle>{en.footer.columns.contact}</ColumnTitle>
+              <ul className="mt-4 flex flex-col gap-2">
+                {social.telegramContacts.map((contact) => (
+                  <li key={contact.url}>
+                    <a href={contact.url} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-2.5 rounded-xl border border-white/5 bg-white/[0.03] px-3 py-2 transition-all duration-300 hover:border-[#229ED9]/30 hover:bg-[#229ED9]/10">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#229ED9]/15 text-[#229ED9]">
+                        <TelegramIcon className="h-4 w-4" />
+                      </span>
+                      <span className="flex min-w-0 flex-col">
+                        <span className="text-[11px] font-medium text-gray-300">{en.footer.telegramLabel}</span>
+                        <span dir="ltr" className="text-[11px] text-gray-500 transition-colors group-hover:text-gray-300">{contact.handle || contact.url.replace(/^https?:\/\//, '')}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+                {social.githubUrl && (
+                  <li>
+                    <a href={social.githubUrl} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-2.5 rounded-xl border border-white/5 bg-white/[0.03] px-3 py-2 transition-all duration-300 hover:border-white/20 hover:bg-white/[0.07]">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/10 text-white">
+                        <GithubIcon className="h-4 w-4" />
+                      </span>
+                      <span className="flex min-w-0 flex-col">
+                        <span className="text-[11px] font-medium text-gray-300">{en.footer.githubLabel}</span>
+                        <span dir="ltr" className="text-[11px] text-gray-500 transition-colors group-hover:text-gray-300">{social.githubUsername ? `github.com/${social.githubUsername}` : 'github.com'}</span>
+                      </span>
+                    </a>
+                  </li>
+                )}
+              </ul>
+            </div>
+          )}
         </div>
 
         {/* Bottom bar */}
